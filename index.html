@@ -34,6 +34,7 @@
     .prog-info { flex: 1; padding-right: 10px; }
     .station-name { font-size: 11.5px; color: #777; font-weight: 600; margin-bottom: 3px; }
     .prog-title { font-size: 15px; font-weight: 800; color: #111; margin-bottom: 4px; line-height: 1.3; }
+    .trot-badge { display: inline-block; background-color: #e03131; color: #fff; font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 4px; margin-left: 5px; vertical-align: middle; }
     .prog-time { font-size: 12.5px; color: #555; font-weight: 500; }
     .prog-number { color: #4a1c7c; font-weight: 700; margin-left: 4px; }
     .prog-action { display: flex; flex-direction: column; align-items: center; min-width: 84px; }
@@ -161,9 +162,9 @@
       { station: "KBS 쿨FM", title: "이현우의 음악앨범", number: "#8910", start: "09:00", end: "11:00", days: [0,1,2,3,4,5,6] },
       { station: "MBC FM4U", title: "오늘아침 윤상입니다", number: "#8000", start: "09:00", end: "11:00", days: [0,1,2,3,4,5,6] },
       { station: "SBS 파워FM", title: "아름다운 이 아침 봉태규입니다", number: "#1077", start: "09:00", end: "11:00", days: [0,1,2,3,4,5,6] },
-      { station: "KBS 해피FM", title: "주현미의 러브레터", number: "#1061", start: "09:00", end: "11:00", days: [0,1,2,3,4,5,6] },
+      { station: "KBS 해피FM", title: "주현미의 러브레터", number: "#1061", start: "09:00", end: "11:00", days: [0,1,2,3,4,5,6], isTrot: true },
       { station: "CBS 음악FM", title: "오늘 하루 장주희입니다", number: "#9390", start: "09:00", end: "11:00", days: [0,1,2,3,4,5,6] },
-      { station: "MBC 표준FM", title: "여성시대 양희은, 김일중입니다", number: "#8001", start: "09:05", end: "11:00", days: [0,1,2,3,4,5,6] },
+      { station: "MBC 표준FM", title: "여성시대 양희은, 김일중입니다", number: "#8001", start: "09:05", end: "11:00", days: [0,1,2,3,4,5,6], isTrot: true },
       { station: "SBS 러브FM", title: "이숙영의 러브FM", number: "#1035", start: "09:05", end: "11:00", days: [0,1,2,3,4,5,6] },
       { station: "KBS 쿨FM", title: "박명수의 라디오쇼", number: "#8910", start: "11:00", end: "12:00", days: [0,1,2,3,4,5,6] },
       { station: "MBC FM4U", title: "브런치카페", number: "#8000", start: "11:00", end: "12:00", days: [0,1,2,3,4,5,6] },
@@ -177,14 +178,14 @@
       { station: "SBS 파워FM", title: "12시엔 주현영", number: "#1077", start: "12:00", end: "14:00", days: [0,1,2,3,4,5,6] },
       { station: "KBS 해피FM", title: "임백천의 백뮤직", number: "#1061", start: "12:00", end: "14:00", days: [0,1,2,3,4,5,6] },
       { station: "CBS 음악FM", title: "12시에 만납시다", number: "#9390", start: "12:00", end: "14:00", days: [0,1,2,3,4,5,6] },
-      { station: "MBC 표준FM", title: "손태진의 트로트 라디오", number: "#8001", start: "12:20", end: "14:00", days: [0,1,2,3,4,5,6] },
+      { station: "MBC 표준FM", title: "손태진의 트로트 라디오", number: "#8001", start: "12:20", end: "14:00", days: [0,1,2,3,4,5,6], isTrot: true },
       { station: "SBS 러브FM", title: "유민상의 배고픈 라디오", number: "#1035", start: "12:05", end: "14:00", days: [0,1,2,3,4,5,6] },
       { station: "KBS 쿨FM", title: "하하의 슈퍼라디오", number: "#8910", start: "14:00", end: "16:00", days: [0,1,2,3,4,5,6] },
       { station: "MBC FM4U", title: "두시의 데이트 안영미입니다", number: "#8000", start: "14:00", end: "16:00", days: [0,1,2,3,4,5,6] },
       { station: "SBS 파워FM", title: "두시탈출 컬투쇼", number: "#1077", start: "14:00", end: "16:00", days: [0,1,2,3,4,5,6] },
-      { station: "KBS 해피FM", title: "은가은의 빛나는 트로트", number: "#1061", start: "14:00", end: "16:00", days: [0,1,2,3,4,5,6] },
+      { station: "KBS 해피FM", title: "은가은의 빛나는 트로트", number: "#1061", start: "14:00", end: "16:00", days: [0,1,2,3,4,5,6], isTrot: true },
       { station: "CBS 음악FM", title: "한동준의 FM POPS", number: "#9390", start: "14:00", end: "16:00", days: [0,1,2,3,4,5,6] },
-      { station: "MBC 표준FM", title: "박준형, 박영진의 2시만세", number: "#8001", start: "14:05", end: "16:00", days: [0,1,2,3,4,5,6] },
+      { station: "MBC 표준FM", title: "박준형, 박영진의 2시만세", number: "#8001", start: "14:05", end: "16:00", days: [0,1,2,3,4,5,6], isTrot: true },
       { station: "SBS 러브FM", title: "그대의 밤, 정엽입니다 / 드라이브 뮤직", number: "#1035", start: "14:05", end: "16:00", days: [0,1,2,3,4,5,6] },
 
       // 16:00 ~ 20:00
@@ -193,7 +194,7 @@
       { station: "SBS 파워FM", title: "황제성의 황제파워", number: "#1077", start: "16:00", end: "18:00", days: [0,1,2,3,4,5,6] },
       { station: "KBS 해피FM", title: "이본의 라라랜드", number: "#1061", start: "16:00", end: "18:00", days: [0,1,2,3,4,5,6] },
       { station: "CBS 음악FM", title: "박승화의 가요속으로", number: "#9390", start: "16:00", end: "18:00", days: [0,1,2,3,4,5,6] },
-      { station: "MBC 표준FM", title: "지금은 라디오 시대", number: "#8001", start: "16:05", end: "18:00", days: [0,1,2,3,4,5,6] },
+      { station: "MBC 표준FM", title: "지금은 라디오 시대", number: "#8001", start: "16:05", end: "18:00", days: [0,1,2,3,4,5,6], isTrot: true },
       { station: "KBS 쿨FM", title: "사랑하기 좋은 날 이금희입니다", number: "#8910", start: "18:00", end: "20:00", days: [0,1,2,3,4,5,6] },
       { station: "MBC FM4U", title: "배철수의 음악캠프", number: "#8000", start: "18:00", end: "20:00", days: [0,1,2,3,4,5,6] },
       { station: "SBS 파워FM", title: "박소현의 러브게임", number: "#1077", start: "18:00", end: "20:00", days: [0,1,2,3,4,5,6] },
@@ -367,13 +368,14 @@
         const isEnded = item.status === "ended";
         const statusText = isLive ? "● 방송 중" : (isEnded ? "방송 종료" : "방송 예정");
         const btnText = isLive ? "문자 신청" : (isEnded ? "방송 종료" : "신청 대기");
+        const trotBadge = item.isTrot ? `<span class="trot-badge">강추</span>` : "";
 
         if (isLive) {
           return `
             <div class="program-card live">
               <div class="prog-info">
                 <div class="station-name">${item.station}</div>
-                <div class="prog-title">${item.title}</div>
+                <div class="prog-title">${item.title}${trotBadge}</div>
                 <div class="prog-time">${item.start} ~ ${item.end} <span class="prog-number">${item.number}</span></div>
               </div>
               <div class="prog-action">
@@ -387,7 +389,7 @@
             <div class="program-card">
               <div class="prog-info">
                 <div class="station-name">${item.station}</div>
-                <div class="prog-title">${item.title}</div>
+                <div class="prog-title">${item.title}${trotBadge}</div>
                 <div class="prog-time">${item.start} ~ ${item.end} <span class="prog-number">${item.number}</span></div>
               </div>
               <div class="prog-action">
