@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>손빈아 라디오 신청곡 원클릭</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+      background-color: #f8f6fc;
+      color: #222;
+      margin: 0;
+      padding: 20px 16px;
+      text-align: center;
+    }
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    h1 { font-size: 22px; margin: 0 0 6px; color: #5e2b97; }
+    .subtitle { font-size: 16px; font-weight: bold; margin-bottom: 12px; }
+    .notice { font-size: 12px; color: #666; margin: 4px 0; }
+    .clock {
+      background: #f1eaf9;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: bold;
+      margin: 16px 0;
+      color: #4a1d7a;
+    }
+    .song-box {
+      margin: 20px 0;
+      padding: 16px;
+      border: 1px solid #e5d8f5;
+      border-radius: 12px;
+    }
+    .song-label { font-size: 14px; color: #555; margin-bottom: 10px; }
+    .song-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+    .song-btn {
+      flex: 1;
+      padding: 12px;
+      border: 2px solid #7b3fe4;
+      border-radius: 10px;
+      background: #fff;
+      color: #7b3fe4;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .song-btn.active {
+      background: #7b3fe4;
+      color: #fff;
+    }
+    .section-title { font-size: 17px; font-weight: bold; margin: 24px 0 12px; }
+    .tabs {
+      display: flex;
+      gap: 4px;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 8px 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: #f9f9f9;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .tab-btn.active {
+      background: #5e2b97;
+      color: #fff;
+      border-color: #5e2b97;
+    }
+    .program-list { text-align: left; }
+    .program-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+    }
+    .sms-btn {
+      padding: 8px 14px;
+      background: #7b3fe4;
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .banner {
+      width: 100%;
+      border-radius: 12px;
+      margin-top: 20px;
+      background: #f3ebff;
+      padding: 20px 0;
+      color: #5e2b97;
+      font-weight: bold;
+    }
+    .cafe-link {
+      display: block;
+      margin-top: 14px;
+      padding: 14px;
+      background: #f3ebff;
+      color: #5e2b97;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>손빈아</h1>
+    <div class="subtitle">라디오 신청곡 원클릭</div>
+    <p class="notice">※ 단문 50원, 장문 100원 정보이용료가 발생합니다.</p>
+
+    <div class="clock" id="clock">현재 시각 로딩 중...</div>
+
+    <!-- 신청곡 선택 영역 ('애인 합시다' 추가됨) -->
+    <div class="song-box">
+      <div class="song-label">현재 신청곡 선택</div>
+      <div class="song-buttons">
+        <button class="song-btn active" onclick="selectSong('나 그대를', this)">나 그대를</button>
+        <button class="song-btn" onclick="selectSong('애인 합시다', this)">애인 합시다</button>
+      </div>
+    </div>
+
+    <div class="section-title">📻 라디오 편성표 KST · 한국 시간</div>
+
+    <div class="tabs">
+      <button class="tab-btn" onclick="renderDay(0, this)">일</button>
+      <button class="tab-btn" onclick="renderDay(1, this)">월</button>
+      <button class="tab-btn" onclick="renderDay(2, this)">화</button>
+      <button class="tab-btn" onclick="renderDay(3, this)">수</button>
+      <button class="tab-btn" onclick="renderDay(4, this)">목</button>
+      <button class="tab-btn" onclick="renderDay(5, this)">금</button>
+      <button class="tab-btn" onclick="renderDay(6, this)">토</button>
+    </div>
+
+    <div class="program-list" id="program-list"></div>
+
+    <p class="notice" style="margin-top:16px;">※ 단문 50원, 장문 100원의 정보이용료가 발생합니다.</p>
+    <p class="notice">※ 이 편성표는 팬덤 안내용 일정으로, 실제 방송 편성과 다를 수 있습니다.</p>
+    <p class="notice">※ 방송 중이 아닌 시간에는 버튼이 '신청 대기' 또는 '방송 종료'로 표시됩니다.</p>
+
+    <div class="banner">손빈아 1ST MINI ALBUM 나 그대를</div>
+
+    <a class="cafe-link" href="#cafe">💜 손빈아 공식 팬카페 바로가기 (클릭) 💜</a>
+  </div>
+
+  <script>
+    let selectedSong = "나 그대를";
+
+    // 방송 데이터 예시 (필요에 맞게 번호와 프로그램명을 수정하세요)
+    const schedule = [
+      { day: "매일", time: "12:00 ~ 14:00", title: "라디오 프로그램 예시 1", sms: "#8000" },
+      { day: "매일", time: "14:00 ~ 16:00", title: "라디오 프로그램 예시 2", sms: "#8910" }
+    ];
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("clock").innerText = "현재 시각: " + now.toLocaleTimeString("ko-KR");
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function selectSong(song, btn) {
+      selectedSong = song;
+      document.querySelectorAll(".song-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderList();
+    }
+
+    function renderDay(dayIndex, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderList();
+    }
+
+    function renderList() {
+      const listEl = document.getElementById("program-list");
+      const msg = encodeURIComponent(`손빈아 - ${selectedSong} 신청합니다!`);
+      listEl.innerHTML = schedule.map(item => `
+        <div class="program-item">
+          <div>
+            <div style="font-size:12px; color:#777;">${item.time}</div>
+            <div style="font-weight:bold;">${item.title} (${item.sms})</div>
+          </div>
+          <a class="sms-btn" href="sms:${item.sms}?body=${msg}">문자 신청</a>
+        </div>
+      `).join("");
+    }
+
+    renderDay(new Date().getDay(), document.querySelectorAll(".tab-btn")[new Date().getDay()]);
+  </script>
+</body>
+</html>
