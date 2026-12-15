@@ -3,13 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>손빈아 라디오 신청곡 원클릭</title>
+  <title>손빈아 (빛별 가족 전용) 라디오 신청곡 원클릭</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
     body { background-color: #f4f5f7; color: #111; display: flex; justify-content: center; }
     .container { width: 100%; max-width: 480px; background-color: #fff; min-height: 100vh; padding: 20px 16px 40px; box-shadow: 0 0 10px rgba(0,0,0,0.05); }
     .header { text-align: center; margin-bottom: 18px; }
-    .artist-title { font-size: 32px; font-weight: 900; color: #4a1c7c; letter-spacing: -1px; margin-bottom: 6px; }
+    .title-wrap { display: flex; justify-content: center; align-items: baseline; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+    .artist-title { font-family: "Cafe24Ssurround", "GmarketSansBold", "NanumSquareRound", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 40px; font-weight: 900; letter-spacing: 2px; line-height: 1.1; }
+    .artist-title span { font-family: inherit; display: inline-block; text-shadow: 1px 2px 3px rgba(0,0,0,0.16); }
+    .char-1 { color: #ff3b6b; }
+    .char-2 { color: #ff9500; }
+    .char-3 { color: #00a8e8; }
+    .family-tag { font-size: 14px; font-weight: 800; color: #4a1c7c; letter-spacing: -0.5px; }
     .badge-title { display: inline-block; background-color: #111; color: #fff; font-size: 13px; font-weight: 700; padding: 5px 14px; border-radius: 20px; }
     .fee-notice-top { margin-top: 10px; font-size: 12.5px; color: #d93025; font-weight: 600; background-color: #fff3f2; padding: 6px 10px; border-radius: 6px; }
     .control-box { border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px; margin-bottom: 16px; background-color: #fafafa; }
@@ -27,13 +33,14 @@
     .day-tabs { display: flex; justify-content: space-between; margin-bottom: 14px; gap: 4px; }
     .day-btn { flex: 1; aspect-ratio: 1 / 1; max-width: 42px; border-radius: 50%; border: 1px solid #e5e7eb; background-color: #fff; font-size: 13px; font-weight: 700; color: #555; cursor: pointer; }
     .day-btn.active { background-color: #4a1c7c; color: #fff; border-color: #4a1c7c; }
-    .summary-text { font-size: 12.5px; color: #666; margin-bottom: 10px; }
+    .summary-text { font-size: 12.5px; color: #666; margin-bottom: 10px; font-weight: 600; }
     .program-list { display: flex; flex-direction: column; gap: 10px; }
     .program-card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px; display: flex; justify-content: space-between; align-items: center; background-color: #fff; }
     .program-card.live { border: 1.5px solid #4a1c7c; background-color: #faf7ff; }
     .prog-info { flex: 1; padding-right: 10px; }
     .station-name { font-size: 11.5px; color: #777; font-weight: 600; margin-bottom: 3px; }
     .prog-title { font-size: 15px; font-weight: 800; color: #111; margin-bottom: 4px; line-height: 1.3; }
+    .trot-badge { display: inline-block; background-color: #e03131; color: #fff; font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 4px; margin-left: 5px; vertical-align: middle; }
     .prog-time { font-size: 12.5px; color: #555; font-weight: 500; }
     .prog-number { color: #4a1c7c; font-weight: 700; margin-left: 4px; }
     .prog-action { display: flex; flex-direction: column; align-items: center; min-width: 84px; }
@@ -68,7 +75,12 @@
 <body>
   <div class="container">
     <div class="header">
-      <div class="artist-title">손빈아</div>
+      <div class="title-wrap">
+        <div class="artist-title">
+          <span class="char-1">손</span><span class="char-2">빈</span><span class="char-3">아</span>
+        </div>
+        <span class="family-tag">(빛별 가족 전용)</span>
+      </div>
       <div class="badge-title">라디오 신청곡 원클릭</div>
       <div class="fee-notice-top">※ 단문 50원, 장문 100원 정보이용료가 발생합니다.</div>
     </div>
@@ -117,7 +129,7 @@
     </div>
 
     <div class="fancafe-banner-wrap">
-      <a href="https://cafe.naver.com/sonbinah" target="_blank" rel="noopener noreferrer" class="fancafe-banner-link">
+      <a href="https://cafe.naver.com/sonbinah" onclick="openFancafe(event)" class="fancafe-banner-link">
         <img src="banner.jpg" alt="손빈아 1ST MINI ALBUM 나 그대를" class="fancafe-banner-img" onerror="this.style.display='none'" />
         <div class="fancafe-banner-caption">💜 손빈아 공식 팬카페 바로가기 (클릭) 💜</div>
       </a>
@@ -128,14 +140,14 @@
   <div class="modal-overlay" id="smsModal" onclick="if(event.target===this) closeSmsModal()">
     <div class="modal-box">
       <div class="modal-title" id="modalProgTitle">문자 신청 안내</div>
-      <div class="modal-sub">문자 앱이 자동으로 열리지 않거나 번호 목록만 뜨면<br/>아래 번호와 문구를 복사해 보내주세요!</div>
+      <div class="modal-sub">문자 앱에서 받는 사람이 안 뜨면<br/>아래 번호와 문구를 복사해 보내주세요!</div>
       <div class="modal-info">
         <div>받는 번호: <strong id="modalNumber">#8910</strong></div>
         <div>신청 내용: <strong id="modalBody">손빈아 - 나 그대를 신청합니다!</strong></div>
       </div>
       <div class="modal-btn-group">
         <a href="#" id="modalSmsDirectLink" class="modal-btn modal-btn-primary">📱 문자 앱 다시 열기</a>
-        <button type="button" class="modal-btn modal-btn-copy" onclick="copySmsText()">📋 신청 문구 복사하기</button>
+        <button type="button" class="modal-btn modal-btn-copy" onclick="copySmsText()">📋 번호·문구 복사하기</button>
         <button type="button" class="modal-btn modal-btn-close" onclick="closeSmsModal()">닫기</button>
       </div>
     </div>
@@ -145,60 +157,83 @@
     const DAY_NAMES = ["일", "월", "화", "수", "목", "금", "토"];
 
     const PROGRAMS = [
+      // 05:00 ~ 09:00
       { station: "KBS 쿨FM", title: "상쾌한 아침", number: "#8910", start: "05:00", end: "07:00", days: [0,1,2,3,4,5,6] },
       { station: "KBS 해피FM", title: "상쾌한 아침", number: "#1061", start: "05:00", end: "07:00", days: [0,1,2,3,4,5,6] },
       { station: "SBS 파워FM", title: "이인권의 펀펀 투데이", number: "#1077", start: "05:00", end: "07:00", days: [0,1,2,3,4,5,6] },
       { station: "MBC 표준FM", title: "가요1999", number: "#8001", start: "05:05", end: "06:00", days: [0,1,2,3,4,5,6] },
       { station: "MBC FM4U", title: "세상을 여는 아침", number: "#8000", start: "06:00", end: "07:00", days: [0,1,2,3,4,5,6] },
       { station: "CBS 음악FM", title: "정민아의 Amazing Grace", number: "#9390", start: "06:00", end: "07:00", days: [0,1,2,3,4,5,6] },
-      { station: "MBC FM4U", title: "굿모닝FM 테이입니다", number: "#8000", start: "07:00", end: "09:00", days: [0,1,2,3,4,5,6] },
+      { station: "MBC FM4U", title: "굿모닝FM 강지영입니다", number: "#8000", start: "07:00", end: "09:00", days: [0,1,2,3,4,5,6] },
       { station: "SBS 파워FM", title: "김영철의 파워 FM", number: "#1077", start: "07:00", end: "09:00", days: [0,1,2,3,4,5,6] },
       { station: "KBS 해피FM", title: "김태훈의 프리웨이", number: "#1061", start: "07:00", end: "09:00", days: [0,1,2,3,4,5,6] },
+      { station: "CBS 음악FM", title: "그대와 여는 아침", number: "#9390", start: "07:00", end: "09:00", days: [0,1,2,3,4,5,6] },
+
+      // 09:00 ~ 12:00
       { station: "KBS 쿨FM", title: "이현우의 음악앨범", number: "#8910", start: "09:00", end: "11:00", days: [0,1,2,3,4,5,6] },
       { station: "MBC FM4U", title: "오늘아침 윤상입니다", number: "#8000", start: "09:00", end: "11:00", days: [0,1,2,3,4,5,6] },
       { station: "SBS 파워FM", title: "아름다운 이 아침 봉태규입니다", number: "#1077", start: "09:00", end: "11:00", days: [0,1,2,3,4,5,6] },
-      { station: "KBS 해피FM", title: "주현미의 러브레터", number: "#1061", start: "09:00", end: "11:00", days: [0,1,2,3,4,5,6] },
-      { station: "MBC 표준FM", title: "여성시대 양희은, 김일중입니다", number: "#8001", start: "09:05", end: "11:00", days: [0,1,2,3,4,5,6] },
+      { station: "KBS 해피FM", title: "주현미의 러브레터", number: "#1061", start: "09:00", end: "11:00", days: [0,1,2,3,4,5,6], isTrot: true },
+      { station: "CBS 음악FM", title: "오늘 하루 장주희입니다", number: "#9390", start: "09:00", end: "11:00", days: [0,1,2,3,4,5,6] },
+      { station: "MBC 표준FM", title: "여성시대 양희은, 김일중입니다", number: "#8001", start: "09:05", end: "11:00", days: [0,1,2,3,4,5,6], isTrot: true },
       { station: "SBS 러브FM", title: "이숙영의 러브FM", number: "#1035", start: "09:05", end: "11:00", days: [0,1,2,3,4,5,6] },
       { station: "KBS 쿨FM", title: "박명수의 라디오쇼", number: "#8910", start: "11:00", end: "12:00", days: [0,1,2,3,4,5,6] },
       { station: "MBC FM4U", title: "브런치카페", number: "#8000", start: "11:00", end: "12:00", days: [0,1,2,3,4,5,6] },
       { station: "SBS 파워FM", title: "박하선의 씨네타운", number: "#1077", start: "11:00", end: "12:00", days: [0,1,2,3,4,5,6] },
       { station: "KBS 해피FM", title: "박준형의 출발! 해피타임", number: "#1061", start: "11:00", end: "12:00", days: [0,1,2,3,4,5,6] },
+      { station: "CBS 음악FM", title: "신지혜의 영화음악", number: "#9390", start: "11:00", end: "12:00", days: [0,1,2,3,4,5,6] },
+
+      // 12:00 ~ 16:00
       { station: "KBS 쿨FM", title: "이은지의 가요광장", number: "#8910", start: "12:00", end: "14:00", days: [0,1,2,3,4,5,6] },
       { station: "MBC FM4U", title: "정오의 희망곡 김신영입니다", number: "#8000", start: "12:00", end: "14:00", days: [0,1,2,3,4,5,6] },
       { station: "SBS 파워FM", title: "12시엔 주현영", number: "#1077", start: "12:00", end: "14:00", days: [0,1,2,3,4,5,6] },
       { station: "KBS 해피FM", title: "임백천의 백뮤직", number: "#1061", start: "12:00", end: "14:00", days: [0,1,2,3,4,5,6] },
-      { station: "MBC 표준FM", title: "손태진의 트로트 라디오", number: "#8001", start: "12:20", end: "14:00", days: [0,1,2,3,4,5,6] },
+      { station: "CBS 음악FM", title: "12시에 만납시다", number: "#9390", start: "12:00", end: "14:00", days: [0,1,2,3,4,5,6] },
+      { station: "MBC 표준FM", title: "손태진의 트로트 라디오", number: "#8001", start: "12:20", end: "14:00", days: [0,1,2,3,4,5,6], isTrot: true },
       { station: "SBS 러브FM", title: "유민상의 배고픈 라디오", number: "#1035", start: "12:05", end: "14:00", days: [0,1,2,3,4,5,6] },
       { station: "KBS 쿨FM", title: "하하의 슈퍼라디오", number: "#8910", start: "14:00", end: "16:00", days: [0,1,2,3,4,5,6] },
       { station: "MBC FM4U", title: "두시의 데이트 안영미입니다", number: "#8000", start: "14:00", end: "16:00", days: [0,1,2,3,4,5,6] },
       { station: "SBS 파워FM", title: "두시탈출 컬투쇼", number: "#1077", start: "14:00", end: "16:00", days: [0,1,2,3,4,5,6] },
-      { station: "KBS 해피FM", title: "은가은의 빛나는 트로트", number: "#1061", start: "14:00", end: "16:00", days: [0,1,2,3,4,5,6] },
-      { station: "MBC 표준FM", title: "박준형, 박영진의 2시만세", number: "#8001", start: "14:05", end: "16:00", days: [0,1,2,3,4,5,6] },
+      { station: "KBS 해피FM", title: "은가은의 빛나는 트로트", number: "#1061", start: "14:00", end: "16:00", days: [0,1,2,3,4,5,6], isTrot: true },
+      { station: "CBS 음악FM", title: "한동준의 FM POPS", number: "#9390", start: "14:00", end: "16:00", days: [0,1,2,3,4,5,6] },
+      { station: "MBC 표준FM", title: "박준형, 박영진의 2시만세", number: "#8001", start: "14:05", end: "16:00", days: [0,1,2,3,4,5,6], isTrot: true },
       { station: "SBS 러브FM", title: "그대의 밤, 정엽입니다 / 드라이브 뮤직", number: "#1035", start: "14:05", end: "16:00", days: [0,1,2,3,4,5,6] },
+
+      // 16:00 ~ 20:00
       { station: "KBS 쿨FM", title: "윤정수, 남창희의 미스터 라디오", number: "#8910", start: "16:00", end: "18:00", days: [0,1,2,3,4,5,6] },
       { station: "MBC FM4U", title: "완벽한 하루 이상순입니다", number: "#8000", start: "16:00", end: "18:00", days: [0,1,2,3,4,5,6] },
       { station: "SBS 파워FM", title: "황제성의 황제파워", number: "#1077", start: "16:00", end: "18:00", days: [0,1,2,3,4,5,6] },
       { station: "KBS 해피FM", title: "이본의 라라랜드", number: "#1061", start: "16:00", end: "18:00", days: [0,1,2,3,4,5,6] },
-      { station: "MBC 표준FM", title: "지금은 라디오 시대", number: "#8001", start: "16:05", end: "18:00", days: [0,1,2,3,4,5,6] },
+      { station: "CBS 음악FM", title: "박승화의 가요속으로", number: "#9390", start: "16:00", end: "18:00", days: [0,1,2,3,4,5,6] },
+      { station: "MBC 표준FM", title: "지금은 라디오 시대", number: "#8001", start: "16:05", end: "18:00", days: [0,1,2,3,4,5,6], isTrot: true },
       { station: "KBS 쿨FM", title: "사랑하기 좋은 날 이금희입니다", number: "#8910", start: "18:00", end: "20:00", days: [0,1,2,3,4,5,6] },
       { station: "MBC FM4U", title: "배철수의 음악캠프", number: "#8000", start: "18:00", end: "20:00", days: [0,1,2,3,4,5,6] },
       { station: "SBS 파워FM", title: "박소현의 러브게임", number: "#1077", start: "18:00", end: "20:00", days: [0,1,2,3,4,5,6] },
       { station: "KBS 해피FM", title: "스윗 드라이브 인호진입니다", number: "#1061", start: "18:00", end: "20:00", days: [0,1,2,3,4,5,6] },
+      { station: "CBS 음악FM", title: "배미향의 저녁스케치", number: "#9390", start: "18:00", end: "20:00", days: [0,1,2,3,4,5,6] },
+
+      // 20:00 ~ 24:00
       { station: "KBS 쿨FM", title: "오마이걸 효정의 볼륨을 높여요", number: "#8910", start: "20:00", end: "22:00", days: [0,1,2,3,4,5,6] },
       { station: "MBC FM4U", title: "김이나의 별이 빛나는 밤에", number: "#8000", start: "20:00", end: "22:00", days: [0,1,2,3,4,5,6] },
       { station: "SBS 파워FM", title: "웬디의 영스트리트", number: "#1077", start: "20:00", end: "22:00", days: [0,1,2,3,4,5,6] },
       { station: "KBS 해피FM", title: "이상호의 드림팝", number: "#1061", start: "20:00", end: "22:00", days: [0,1,2,3,4,5,6] },
+      { station: "CBS 음악FM", title: "김현주의 행복한 동행", number: "#9390", start: "20:00", end: "22:00", days: [0,1,2,3,4,5,6] },
       { station: "MBC 표준FM", title: "원더풀 라디오", number: "#8001", start: "20:05", end: "22:00", days: [0,1,2,3,4,5,6] },
       { station: "KBS 쿨FM", title: "몬스타엑스 아이엠의 키스 더 라디오", number: "#8910", start: "22:00", end: "24:00", days: [0,1,2,3,4,5,6] },
       { station: "MBC FM4U", title: "친한친구", number: "#8000", start: "22:00", end: "24:00", days: [0,1,2,3,4,5,6] },
       { station: "SBS 파워FM", title: "배성재의 텐", number: "#1077", start: "22:00", end: "23:00", days: [0,1,2,3,4,5,6] },
-      { station: "KBS 해피FM", title: "유지원의 밤을 잊은 그대에게", number: "#1061", start: "22:00", end: "24:00", days: [0,1,2,3,4,5,6] }
+      { station: "KBS 해피FM", title: "유지원의 밤을 잊은 그대에게", number: "#1061", start: "22:00", end: "24:00", days: [0,1,2,3,4,5,6] },
+      { station: "CBS 음악FM", title: "허윤희의 꿈과 음악사이에", number: "#9390", start: "22:00", end: "24:00", days: [0,1,2,3,4,5,6] }
     ];
 
     let viewMode = "all";
     let selectedDay = getKSTDate().getDay();
     let currentCopyText = "";
+
+    function openFancafe(e) {
+      e.preventDefault();
+      window.location.href = "https://cafe.naver.com/sonbinah";
+    }
 
     function getKSTDate() {
       const now = new Date();
@@ -243,10 +278,10 @@
     }
 
     function getSmsLink(number, song) {
-      // 안드로이드 삼성 메시지/구글 메시지에서 # 기호가 인코딩(%23)되면 번호를 인식 못해 대화목록이 뜨는 현상 방지
+      const cleanNumber = number.replace("#", "");
       const body = encodeURIComponent(`손빈아 - ${song} 신청합니다!`);
       const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-      return isIOS ? `sms:${number}&body=${body}` : `sms:${number}?body=${body}`;
+      return isIOS ? `sms:${cleanNumber}&body=${body}` : `sms:${cleanNumber}?body=${body}`;
     }
 
     function handleSmsClick(station, title, number) {
@@ -254,7 +289,7 @@
       const smsUrl = getSmsLink(number, song);
       const messageBody = `손빈아 - ${song} 신청합니다!`;
 
-      currentCopyText = messageBody;
+      currentCopyText = `${number} / ${messageBody}`;
       document.getElementById("modalProgTitle").textContent = `${station} · ${title}`;
       document.getElementById("modalNumber").textContent = number;
       document.getElementById("modalBody").textContent = messageBody;
@@ -269,15 +304,17 @@
     }
 
     function copySmsText() {
+      const song = document.getElementById("songSelect").value;
+      const copyOnlyBody = `손빈아 - ${song} 신청합니다!`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(currentCopyText).then(() => {
-          alert("신청 문구가 복사되었습니다! 문자 앱에 붙여넣어 보내주세요.");
+        navigator.clipboard.writeText(copyOnlyBody).then(() => {
+          alert("신청 문구가 복사되었습니다! 받는 번호를 입력하고 붙여넣어 보내주세요.");
         }).catch(() => {
           alert("복사 실패: 문구를 직접 선택해 복사해 주세요.");
         });
       } else {
         const tempInput = document.createElement("textarea");
-        tempInput.value = currentCopyText;
+        tempInput.value = copyOnlyBody;
         document.body.appendChild(tempInput);
         tempInput.select();
         document.execCommand("copy");
@@ -342,13 +379,14 @@
         const isEnded = item.status === "ended";
         const statusText = isLive ? "● 방송 중" : (isEnded ? "방송 종료" : "방송 예정");
         const btnText = isLive ? "문자 신청" : (isEnded ? "방송 종료" : "신청 대기");
+        const trotBadge = item.isTrot ? `<span class="trot-badge">강추</span>` : "";
 
         if (isLive) {
           return `
             <div class="program-card live">
               <div class="prog-info">
                 <div class="station-name">${item.station}</div>
-                <div class="prog-title">${item.title}</div>
+                <div class="prog-title">${item.title}${trotBadge}</div>
                 <div class="prog-time">${item.start} ~ ${item.end} <span class="prog-number">${item.number}</span></div>
               </div>
               <div class="prog-action">
@@ -362,7 +400,7 @@
             <div class="program-card">
               <div class="prog-info">
                 <div class="station-name">${item.station}</div>
-                <div class="prog-title">${item.title}</div>
+                <div class="prog-title">${item.title}${trotBadge}</div>
                 <div class="prog-time">${item.start} ~ ${item.end} <span class="prog-number">${item.number}</span></div>
               </div>
               <div class="prog-action">
