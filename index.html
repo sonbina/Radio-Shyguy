@@ -603,9 +603,11 @@
 
   function sendSms(number) {
     const message = `손빈아 - ${selectedSong} 신청합니다!`;
+    const encodedNumber = encodeURIComponent(number);
+    const encodedMessage = encodeURIComponent(message);
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
     const separator = isIOS ? '&' : '?';
-    window.location.href = `sms:${number}${separator}body=${encodeURIComponent(message)}`;
+    window.location.href = `sms:${encodedNumber}${separator}body=${encodedMessage}`;
   }
 
   updateClock();
