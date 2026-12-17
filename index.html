@@ -1,358 +1,627 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>손빈아 라디오 신청곡 원클릭</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
-  body { background-color: #f4f5f8; color: #222; line-height: 1.45; padding-bottom: 40px; }
-  .container { max-width: 500px; margin: 0 auto; background: #fff; min-height: 100vh; box-shadow: 0 0 15px rgba(0,0,0,0.05); }
-  
-  .banner-wrap { width: 100%; background: #1a1025; text-align: center; }
-  .banner-wrap img { width: 100%; max-width: 500px; display: block; height: auto; }
-  
-  .notice-top { background: #fff5f5; color: #d90429; font-size: 13px; font-weight: 700; text-align: center; padding: 8px 10px; border-bottom: 1px solid #ffe3e3; }
-  
-  .clock-wrap { text-align: center; padding: 10px 12px 6px; background: #fff; }
-  .clock-badge { display: inline-block; background: #f3effb; color: #5b2c91; border: 1px solid #dfd3f2; border-radius: 20px; padding: 6px 15px; font-size: 13.5px; font-weight: 700; letter-spacing: -0.3px; }
-  
-  .section-box { padding: 14px 16px; border-bottom: 8px solid #f0f2f5; }
-  .section-title { font-size: 15px; font-weight: 800; color: #111; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
-  
-  .song-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-  .song-btn { background: #f8f9fa; border: 1.5px solid #dee2e6; border-radius: 10px; padding: 10px 8px; font-size: 13.5px; font-weight: 700; color: #333; cursor: pointer; text-align: center; transition: all 0.15s; }
-  .song-btn.active { background: #6a1b9a; color: #fff; border-color: #6a1b9a; box-shadow: 0 3px 8px rgba(106, 27, 154, 0.25); }
-  
-  .preview-box { margin-top: 12px; background: #f8f5fc; border: 1px dashed #b39ddb; border-radius: 8px; padding: 10px 12px; font-size: 13px; color: #4a148c; text-align: center; }
-  
-  .schedule-header { padding: 14px 16px 8px; display: flex; align-items: center; justify-content: space-between; }
-  .schedule-header h2 { font-size: 16px; font-weight: 800; color: #111; }
-  .kst-tag { font-size: 11.5px; color: #777; font-weight: 600; }
-  
-  .mode-tabs { display: flex; gap: 6px; padding: 0 16px 10px; }
-  .mode-btn { flex: 1; padding: 9px 0; border-radius: 8px; border: 1px solid #ced4da; background: #fff; font-size: 13px; font-weight: 700; color: #555; cursor: pointer; }
-  .mode-btn.active { background: #2b2d42; color: #fff; border-color: #2b2d42; }
-  
-  .day-tabs { display: none; gap: 4px; padding: 0 16px 12px; }
-  .day-tabs.show { display: flex; }
-  .day-btn { flex: 1; padding: 7px 0; border-radius: 6px; border: 1px solid #dee2e6; background: #f8f9fa; font-size: 12.5px; font-weight: 700; color: #495057; cursor: pointer; }
-  .day-btn.active { background: #6a1b9a; color: #fff; border-color: #6a1b9a; }
-  
-  .program-list { padding: 0 16px; }
-  .program-card { display: flex; align-items: center; justify-content: space-between; padding: 12px; border: 1px solid #e9ecef; border-radius: 12px; margin-bottom: 9px; background: #fff; }
-  .program-card.live { border-color: #d0bfff; background: #fcfaff; }
-  .prog-info { flex: 1; padding-right: 10px; }
-  .prog-meta { font-size: 12px; color: #666; font-weight: 600; margin-bottom: 3px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-  .station-badge { background: #edf2ff; color: #364fc7; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: 700; }
-  .gangchu-badge { background: #e60012; color: #fff; padding: 1px 6px; border-radius: 4px; font-size: 11px; font-weight: 800; letter-spacing: -0.3px; }
-  .prog-title { font-size: 14.5px; font-weight: 800; color: #111; }
-  
-  .sms-btn { min-width: 82px; padding: 10px 8px; border-radius: 9px; border: none; font-size: 13px; font-weight: 800; text-align: center; text-decoration: none; cursor: pointer; display: inline-block; }
-  .sms-btn.live { background: #6a1b9a; color: #fff; box-shadow: 0 2px 6px rgba(106,27,154,0.3); }
-  .sms-btn.wait { background: #e9ecef; color: #495057; cursor: default; }
-  .sms-btn.ended { background: #f1f3f5; color: #adb5bd; cursor: default; }
-  
-  .empty-msg { text-align: center; padding: 30px 10px; color: #868e96; font-size: 13.5px; }
-  
-  .footer-notice { margin: 18px 16px 12px; background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 10px; padding: 12px 14px; font-size: 12px; color: #555; }
-  .footer-notice-title { font-weight: 800; color: #333; margin-bottom: 6px; font-size: 12.5px; }
-  .footer-notice ul { padding-left: 16px; }
-  .footer-notice li { margin-bottom: 4px; }
-  
-  .cafe-banner { display: block; margin: 0 16px; background: linear-gradient(135deg, #6a1b9a, #8e24aa); color: #fff; text-decoration: none; border-radius: 12px; padding: 15px 12px; text-align: center; box-shadow: 0 4px 12px rgba(106,27,154,0.25); }
-  .cafe-sub { font-size: 12px; color: #f3e5f5; font-weight: 600; margin-bottom: 4px; }
-  .cafe-main { font-size: 15px; font-weight: 800; letter-spacing: -0.3px; }
-  .cafe-click { display: inline-block; background: #fff; color: #6a1b9a; padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: 800; margin-left: 5px; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>손빈아 라디오 신청곡 원클릭</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      background-color: #f4f2f8;
+      color: #222;
+      line-height: 1.45;
+      padding-bottom: 40px;
+    }
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      background: #fff;
+      min-height: 100vh;
+      box-shadow: 0 0 20px rgba(90, 45, 130, 0.08);
+    }
+    .banner-wrap img {
+      width: 100%;
+      display: block;
+      height: auto;
+    }
+    .fee-notice {
+      background: #fff5f5;
+      color: #d62828;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      padding: 8px 12px;
+      border-bottom: 1px solid #ffd6d6;
+    }
+    .clock-bar {
+      background: #f3ebff;
+      color: #5b21b6;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      padding: 8px 12px;
+      border-bottom: 1px solid #e4d4ff;
+      letter-spacing: -0.2px;
+    }
+    .section {
+      padding: 16px 14px;
+      border-bottom: 8px solid #f4f2f8;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #3b0764;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .song-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .song-btn {
+      background: #f8f6fc;
+      border: 1.5px solid #dfd3f2;
+      border-radius: 10px;
+      padding: 10px 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #333;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .song-btn.active {
+      background: linear-gradient(135deg, #7c3aed, #5b21b6);
+      color: #fff;
+      border-color: #5b21b6;
+      box-shadow: 0 3px 8px rgba(109, 40, 217, 0.25);
+    }
+    .preview-box {
+      margin-top: 12px;
+      background: #faf8ff;
+      border: 1px dashed #c4b5fd;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #4c1d95;
+      text-align: center;
+    }
+    .schedule-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .schedule-header h2 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #2e1065;
+    }
+    .kst-badge {
+      font-size: 11.5px;
+      color: #6b7280;
+      background: #f3f4f6;
+      padding: 3px 8px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+    .live-notice {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .mode-tab {
+      padding: 9px 6px;
+      border-radius: 8px;
+      border: 1.5px solid #ddd6fe;
+      background: #fff;
+      color: #5b21b6;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-tab.active {
+      background: #5b21b6;
+      color: #fff;
+      border-color: #5b21b6;
+    }
+    .day-tabs {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+    .day-tab {
+      padding: 7px 0;
+      border-radius: 7px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      font-size: 13px;
+      font-weight: 700;
+      color: #4b5563;
+      cursor: pointer;
+    }
+    .day-tab.active {
+      background: #7c3aed;
+      color: #fff;
+      border-color: #7c3aed;
+    }
+    .program-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .program-card {
+      border: 1px solid #ebe5f5;
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+    .program-card.is-live {
+      border: 1.5px solid #7c3aed;
+      background: #fcfaff;
+    }
+    .prog-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .prog-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 4px;
+    }
+    .station-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #5b21b6;
+      background: #ede9fe;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .sms-num {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #dc2626;
+    }
+    .best-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #fff;
+      background: #ef4444;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .prog-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 2px;
+      word-break: keep-all;
+    }
+    .prog-time {
+      font-size: 12.5px;
+      color: #6b7280;
+      font-weight: 600;
+    }
+    .sms-btn {
+      flex-shrink: 0;
+      padding: 10px 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      min-width: 82px;
+      border: none;
+      cursor: pointer;
+    }
+    .sms-btn.live {
+      background: linear-gradient(135deg, #7c3aed, #5b21b6);
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(124, 58, 237, 0.3);
+    }
+    .sms-btn.wait {
+      background: #f3f4f6;
+      color: #6b7280;
+      border: 1px solid #e5e7eb;
+    }
+    .sms-btn.ended {
+      background: #f9fafb;
+      color: #9ca3af;
+      border: 1px solid #e5e7eb;
+    }
+    .empty-msg {
+      text-align: center;
+      padding: 28px 12px;
+      color: #6b7280;
+      font-size: 13.5px;
+      background: #f9fafb;
+      border-radius: 10px;
+    }
+    .notice-box {
+      margin: 16px 14px 12px;
+      background: #f8f7fc;
+      border: 1px solid #e5dff2;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #4b5563;
+    }
+    .notice-box strong {
+      display: block;
+      color: #3b0764;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+    .notice-box ul {
+      padding-left: 16px;
+    }
+    .notice-box li {
+      margin-bottom: 4px;
+    }
+    .cafe-banner {
+      display: block;
+      margin: 0 14px;
+      padding: 16px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%);
+      color: #fff;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(91, 33, 182, 0.25);
+    }
+    .cafe-banner .sub {
+      font-size: 12px;
+      color: #e9d5ff;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .cafe-banner .main {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+  </style>
 </head>
 <body>
-<div class="container">
-  <div class="banner-wrap">
-    <img src="image_a706c377.jpg" alt="손빈아 라디오 신청곡 원클릭">
-  </div>
-  
-  <div class="notice-top">
-    ※ 유료 문자 발송 (단문 50원, 장문 50원 부과)
-  </div>
-  
-  <div class="clock-wrap">
-    <div class="clock-badge" id="liveClock">현재 시각 0000년 00월 00일 (월) 00:00:00</div>
-  </div>
-  
-  <div class="section-box">
-    <div class="section-title">
-      <span>1. 신청할 곡을 선택하세요 (총 7곡)</span>
+  <div class="container">
+    <div class="banner-wrap">
+      <img src="image_a706c377.jpg" alt="손빈아 라디오 신청곡 원클릭" onerror="this.style.display='none'" />
     </div>
-    <div class="song-grid" id="songGrid">
-      <button type="button" class="song-btn active" data-song="나 그대를">나 그대를</button>
-      <button type="button" class="song-btn" data-song="애인 합시다">애인 합시다</button>
-      <button type="button" class="song-btn" data-song="사나이 블루스">사나이 블루스</button>
-      <button type="button" class="song-btn" data-song="뱃고동 소리">뱃고동 소리</button>
-      <button type="button" class="song-btn" data-song="참 고맙소">참 고맙소</button>
-      <button type="button" class="song-btn" data-song="직진">직진</button>
-      <button type="button" class="song-btn" data-song="그때는 몰랐습니다">그때는 몰랐습니다</button>
+
+    <div class="fee-notice">※ 유료 문자 발송 (단문 50원, 장문 50원 부과)</div>
+    <div class="clock-bar" id="realtime-clock">현재 시각 0000년 00월 00일 (월) 00:00:00</div>
+
+    <div class="section">
+      <div class="section-title">
+        <span>1. 신청할 곡을 선택하세요 (총 7곡)</span>
+      </div>
+      <div class="song-grid" id="song-grid"></div>
+      <div class="preview-box">
+        문자 내용 미리보기: <strong id="sms-preview">손빈아 - 나 그대를 신청합니다!</strong>
+      </div>
     </div>
-    <div class="preview-box">
-      문자 내용 미리보기: <strong id="msgPreview">손빈아 - 나 그대를 신청합니다!</strong>
+
+    <div class="section" style="border-bottom: none;">
+      <div class="schedule-header">
+        <h2>📻 라디오 편성표</h2>
+        <span class="kst-badge">KST · 한국 시간</span>
+      </div>
+      <div class="live-notice">✅ 재방송·녹음방송 및 팝·영화 전문 프로를 제외한 생방송 문자 참여 가능 편성표입니다.</div>
+
+      <div class="mode-tabs">
+        <button type="button" class="mode-tab active" id="tab-live" onclick="setMode('live')">현재 / 다음 방송 보기</button>
+        <button type="button" class="mode-tab" id="tab-all" onclick="setMode('all')">요일별 전체 보기</button>
+      </div>
+
+      <div class="day-tabs" id="day-tabs" style="display: none;">
+        <button type="button" class="day-tab" data-day="1" onclick="selectDay(1)">월</button>
+        <button type="button" class="day-tab" data-day="2" onclick="selectDay(2)">화</button>
+        <button type="button" class="day-tab" data-day="3" onclick="selectDay(3)">수</button>
+        <button type="button" class="day-tab" data-day="4" onclick="selectDay(4)">목</button>
+        <button type="button" class="day-tab" data-day="5" onclick="selectDay(5)">금</button>
+        <button type="button" class="day-tab" data-day="6" onclick="selectDay(6)">토</button>
+        <button type="button" class="day-tab" data-day="0" onclick="selectDay(0)">일</button>
+      </div>
+
+      <div class="program-list" id="program-list"></div>
     </div>
+
+    <div class="notice-box">
+      <strong>📌 참고 안내</strong>
+      <ul>
+        <li>라디오 편성 시간 및 진행자는 방송사 사정에 따라 일부 변경될 수 있습니다.</li>
+        <li>재방송 및 사전 녹음방송 시간대에는 실시간 문자 신청이 접수되지 않으므로 제외되었습니다.</li>
+        <li>1일 1회 이상 중복 문자 발송 시 방송국 집계에서 제외될 수 있으니 참고해 주세요.</li>
+      </ul>
+    </div>
+
+    <a href="https://cafe.naver.com/sonbinah?tc=shared_link" target="_blank" rel="noopener noreferrer" class="cafe-banner">
+      <div class="sub">💜 손빈아 공식 응원 공간 💜</div>
+      <div class="main">손빈아 네이버 공식팬카페 바로가기 클릭</div>
+    </a>
   </div>
-  
-  <div class="schedule-header">
-    <h2>📻 라디오 편성표</h2>
-    <span class="kst-tag">KST · 한국 시간</span>
-  </div>
-  
-  <div class="mode-tabs">
-    <button type="button" class="mode-btn active" id="btnNowNext">현재 / 다음 방송 보기</button>
-    <button type="button" class="mode-btn" id="btnAllDays">요일별 전체 보기</button>
-  </div>
-  
-  <div class="day-tabs" id="dayTabs">
-    <button type="button" class="day-btn" data-day="1">월</button>
-    <button type="button" class="day-btn" data-day="2">화</button>
-    <button type="button" class="day-btn" data-day="3">수</button>
-    <button type="button" class="day-btn" data-day="4">목</button>
-    <button type="button" class="day-btn" data-day="5">금</button>
-    <button type="button" class="day-btn" data-day="6">토</button>
-    <button type="button" class="day-btn" data-day="0">일</button>
-  </div>
-  
-  <div class="program-list" id="programList"></div>
-  
-  <div class="footer-notice">
-    <div class="footer-notice-title">📌 참고 안내</div>
-    <ul>
-      <li>라디오 편성 시간 및 진행자는 방송사 사정에 따라 일부 변경될 수 있습니다.</li>
-      <li>1일 1회 이상 중복 문자 발송 시 방송국 집계에서 제외될 수 있으니 참고해 주세요.</li>
-      <li>팝송 전문 및 영화음악 전문 프로그램은 제외된 가요·트로트 신청 중심 편성표입니다.</li>
-    </ul>
-  </div>
-  
-  <a href="https://cafe.naver.com/sonbinah?tc=shared_link" target="_blank" rel="noopener noreferrer" class="cafe-banner">
-    <div class="cafe-sub">💜 손빈아 공식 응원 공간 💜</div>
-    <div class="cafe-main">손빈아 네이버 공식팬카페 바로가기 <span class="cafe-click">클릭</span></div>
-  </a>
-</div>
 
-<script>
-  // 팝 전문(배철수의 음악캠프, 팝스 팝스 등) 및 영화 전문(씨네타운, 음악앨범, 영화음악 등) 프로그램 제외 후 가요·트로트 중심 편성표
-  const PROGRAMS = [
-    // 오전 (07:00 ~ 12:00)
-    { days: [1,2,3,4,5,6,0], start: "07:00", end: "09:00", station: "MBC FM4U", num: "#8000", title: "굿모닝FM 테이입니다", gangchu: false },
-    { days: [1,2,3,4,5,6,0], start: "09:00", end: "11:00", station: "KBS 해피FM", num: "#1061", title: "주현미의 러브레터", gangchu: true },
-    { days: [1,2,3,4,5,6,0], start: "09:00", end: "11:00", station: "MBC 표준FM", num: "#8001", title: "여성시대 양희은, 김일중입니다", gangchu: true },
-    { days: [1,2,3,4,5,6,0], start: "09:00", end: "11:00", station: "SBS 러브FM", num: "#1035", title: "이숙영의 러브FM", gangchu: false },
-    { days: [1,2,3,4,5], start: "09:05", end: "11:00", station: "TBN 교통방송", num: "#9977", title: "출발! 대행진 (가요광장)", gangchu: false },
-    { days: [1,2,3,4,5,6,0], start: "11:00", end: "12:00", station: "KBS 해피FM", num: "#1061", title: "박명수의 라디오쇼", gangchu: false },
-    { days: [1,2,3,4,5,6,0], start: "11:05", end: "12:00", station: "MBC 표준FM", num: "#8001", title: "안녕하세요 이문세입니다", gangchu: false },
+  <script>
+    const SONGS = [
+      "나 그대를",
+      "애인 합시다",
+      "사나이 블루스",
+      "뱃고동 소리",
+      "참 고맙소",
+      "직진",
+      "그때는 몰랐습니다"
+    ];
 
-    // 낮 (12:00 ~ 14:00)
-    { days: [1,2,3,4,5,6,0], start: "12:00", end: "14:00", station: "KBS 해피FM", num: "#1061", title: "임백천의 백뮤직", gangchu: false },
-    { days: [1,2,3,4,5,6,0], start: "12:00", end: "14:00", station: "KBS 쿨FM", num: "#8910", title: "폴킴의 가요광장", gangchu: false },
-    { days: [1,2,3,4,5,6,0], start: "12:00", end: "14:00", station: "MBC FM4U", num: "#8000", title: "정오의 희망곡 김신영입니다", gangchu: false },
-    { days: [1,2,3,4,5,6,0], start: "12:05", end: "14:00", station: "SBS 러브FM", num: "#1035", title: "유민상의 배고픈 라디오", gangchu: false },
-    { days: [1,2,3,4,5], start: "12:05", end: "14:00", station: "TBN 교통방송", num: "#9977", title: "김효진, 양상국의 12시에 만나요", gangchu: true },
-    { days: [1,2,3,4,5], start: "12:00", end: "14:00", station: "BTN 울림라디오", num: "#0919", title: "진성의 트로트 쇼", gangchu: true },
-    { days: [1,2,3,4,5], start: "12:00", end: "14:00", station: "WBS 원음방송", num: "#8970", title: "조은형의 가요세상", gangchu: true },
-    { days: [1,2,3,4,5], start: "12:10", end: "14:00", station: "BBS 불교방송", num: "#2842", title: "이효주의 싱싱라디오", gangchu: false },
-    { days: [1,2,3,4,5,6,0], start: "12:00", end: "14:00", station: "CBS 음악FM", num: "#1212", title: "12시에 만납시다", gangchu: false },
+    // 실시간 문자 참여 가능한 가요·트로트 중심 생방송 편성표 (재방송·녹음방송·팝/영화 전문 프로 제외)
+    // days: 0=일, 1=월, 2=화, 3=수, 4=목, 5=금, 6=토
+    const PROGRAMS = [
+      // KBS 해피FM (#1061)
+      { station: "KBS 해피FM", sms: "#1061", title: "주현미의 러브레터", start: "09:00", end: "11:00", days: [1,2,3,4,5], best: true },
+      { station: "KBS 해피FM", sms: "#1061", title: "박명수의 라디오쇼", start: "11:00", end: "12:00", days: [1,2,3,4,5], best: false },
+      { station: "KBS 해피FM", sms: "#1061", title: "임백천의 백뮤직", start: "12:00", end: "14:00", days: [1,2,3,4,5], best: false },
+      { station: "KBS 해피FM", sms: "#1061", title: "은가은의 빛나는 트로트", start: "14:00", end: "16:00", days: [1,2,3,4,5], best: true },
+      { station: "KBS 해피FM", sms: "#1061", title: "이본의 라라랜드", start: "16:00", end: "18:00", days: [1,2,3,4,5], best: false },
+      { station: "KBS 해피FM", sms: "#1061", title: "이슬기의 해피타임", start: "18:00", end: "20:00", days: [1,2,3,4,5], best: false },
+      { station: "KBS 해피FM", sms: "#1061", title: "이상호의 드림팝", start: "20:00", end: "22:00", days: [1,2,3,4,5], best: false },
+      { station: "KBS 해피FM", sms: "#1061", title: "유지원의 밤을 잊은 그대에게", start: "22:00", end: "24:00", days: [1,2,3,4,5], best: false },
 
-    // 오후 (14:00 ~ 18:00)
-    { days: [1,2,3,4,5,6,0], start: "14:00", end: "16:00", station: "KBS 해피FM", num: "#1061", title: "은가은의 빛나는 트로트", gangchu: true },
-    { days: [1,2,3,4,5,6,0], start: "14:00", end: "16:00", station: "KBS 쿨FM", num: "#8910", title: "가비의 슈퍼라디오", gangchu: false },
-    { days: [1,2,3,4,5], start: "14:20", end: "16:00", station: "MBC 표준FM", num: "#8001", title: "손태진의 트로트 라디오", gangchu: true },
-    { days: [6,0], start: "14:10", end: "16:00", station: "MBC 표준FM", num: "#8001", title: "손태진의 트로트 라디오", gangchu: true },
-    { days: [1,2,3,4,5,6,0], start: "14:00", end: "16:00", station: "MBC FM4U", num: "#8000", title: "두시의 데이트 안영미입니다", gangchu: false },
-    { days: [1,2,3,4,5,6,0], start: "14:00", end: "16:00", station: "SBS 파워FM", num: "#1077", title: "두시탈출 컬투쇼", gangchu: false },
-    { days: [1,2,3,4,5,6,0], start: "14:20", end: "16:00", station: "SBS 러브FM", num: "#1035", title: "그대의 오후, 정엽입니다", gangchu: false },
-    { days: [1,2,3,4,5], start: "14:00", end: "16:00", station: "경인방송 iFM", num: "#9070", title: "김양의 2시 트로트", gangchu: true },
-    { days: [1,2,3,4,5], start: "14:00", end: "16:00", station: "BBS 불교방송", num: "#2842", title: "송봉주의 음악 두시", gangchu: false },
-    { days: [6,0], start: "14:00", end: "16:00", station: "BBS 불교방송", num: "#2842", title: "김중연의 트로트 연구소", gangchu: true },
-    { days: [1,2,3,4,5,6,0], start: "14:00", end: "16:00", station: "CBS 음악FM", num: "#1212", title: "가요속으로", gangchu: false },
+      // KBS 쿨FM (#8910)
+      { station: "KBS 쿨FM", sms: "#8910", title: "이현우의 음악앨범", start: "09:00", end: "11:00", days: [1,2,3,4,5], best: false },
+      { station: "KBS 쿨FM", sms: "#8910", title: "박명수의 라디오쇼", start: "11:00", end: "12:00", days: [1,2,3,4,5], best: false },
+      { station: "KBS 쿨FM", sms: "#8910", title: "폴킴의 가요광장", start: "12:00", end: "14:00", days: [1,2,3,4,5], best: false },
+      { station: "KBS 쿨FM", sms: "#8910", title: "가비의 슈퍼라디오", start: "14:00", end: "16:00", days: [1,2,3,4,5], best: false },
+      { station: "KBS 쿨FM", sms: "#8910", title: "윤정수 남창희의 미스터 라디오", start: "16:00", end: "18:00", days: [1,2,3,4,5], best: false },
+      { station: "KBS 쿨FM", sms: "#8910", title: "사랑하기 좋은 날 이금희입니다", start: "18:00", end: "20:00", days: [1,2,3,4,5], best: false },
 
-    // 늦은 오후 (16:00 ~ 18:00)
-    { days: [1,2,3,4,5,6,0], start: "16:00", end: "18:00", station: "KBS 해피FM", num: "#1061", title: "이본의 라라랜드", gangchu: false },
-    { days: [1,2,3,4,5,6,0], start: "16:05", end: "18:00", station: "MBC 표준FM", num: "#8001", title: "지금은 라디오 시대", gangchu: true },
-    { days: [1,2,3,4,5,6,0], start: "16:00", end: "18:00", station: "MBC FM4U", num: "#8000", title: "완벽한 하루 이상순입니다", gangchu: false },
-    { days: [1,2,3,4,5,6,0], start: "16:05", end: "18:00", station: "SBS 러브FM", num: "#1035", title: "뜨거우면 지상렬", gangchu: true },
-    { days: [1,2,3,4,5,6,0], start: "16:00", end: "18:00", station: "SBS 파워FM", num: "#1077", title: "황제성의 황제파워", gangchu: false },
-    { days: [1,2,3,4,5], start: "16:05", end: "18:00", station: "TBN 교통방송", num: "#9977", title: "달리는 라디오", gangchu: false },
-    { days: [1,2,3,4,5,6,0], start: "16:00", end: "18:00", station: "CBS 음악FM", num: "#1212", title: "배미향의 저녁스케치", gangchu: false },
+      // MBC 표준FM (#8001)
+      { station: "MBC 표준FM", sms: "#8001", title: "여성시대 양희은, 김일중입니다", start: "09:05", end: "11:00", days: [1,2,3,4,5], best: true },
+      { station: "MBC 표준FM", sms: "#8001", title: "이윤석, 신지의 싱글벙글쇼", start: "12:20", end: "14:00", days: [1,2,3,4,5], best: true },
+      { station: "MBC 표준FM", sms: "#8001", title: "손태진의 트로트 라디오", start: "14:20", end: "16:00", days: [1,2,3,4,5], best: true },
+      { station: "MBC 표준FM", sms: "#8001", title: "지금은 라디오 시대", start: "16:05", end: "18:00", days: [1,2,3,4,5], best: true },
+      { station: "MBC 표준FM", sms: "#8001", title: "오늘도 당신 편 김준상입니다", start: "20:05", end: "22:00", days: [1,2,3,4,5], best: false },
 
-    // 저녁 / 밤 (18:00 ~ 22:00)
-    { days: [1,2,3,4,5,6,0], start: "18:00", end: "20:00", station: "KBS 해피FM", num: "#1061", title: "이슬기의 해피타임", gangchu: false },
-    { days: [1,2,3,4,5,6,0], start: "18:00", end: "20:00", station: "KBS 쿨FM", num: "#8910", title: "사랑하기 좋은 날 이금희입니다", gangchu: false },
-    { days: [1,2,3,4,5,6,0], start: "18:00", end: "20:00", station: "SBS 파워FM", num: "#1077", title: "박소현의 러브게임", gangchu: false },
-    { days: [3], start: "19:00", end: "21:00", station: "BTN 울림라디오", num: "#0919", title: "김중연의 수요일엔 트로트", gangchu: true },
-    { days: [1,2,3,4,5], start: "20:00", end: "22:00", station: "TBN 교통방송", num: "#9977", title: "김승현의 가요본색", gangchu: true },
-    { days: [6,0], start: "20:00", end: "22:00", station: "TBN 교통방송", num: "#9977", title: "원미연의 가요본색", gangchu: true },
-    { days: [1,2,3,4,5,6,0], start: "20:00", end: "22:00", station: "KBS 해피FM", num: "#1061", title: "이상호의 드림팝 (가요신청 가능)", gangchu: false },
-    { days: [1,2,3,4,5,6,0], start: "20:05", end: "22:00", station: "MBC 표준FM", num: "#8001", title: "박준형, 박영진의 2시만세 (재방송/야간)", gangchu: false }
-  ];
+      // MBC FM4U (#8000)
+      { station: "MBC FM4U", sms: "#8000", title: "굿모닝FM 강지영입니다", start: "07:00", end: "09:00", days: [1,2,3,4,5], best: false },
+      { station: "MBC FM4U", sms: "#8000", title: "오늘아침 윤상입니다", start: "09:00", end: "11:00", days: [1,2,3,4,5], best: false },
+      { station: "MBC FM4U", sms: "#8000", title: "정오의 희망곡 김신영입니다", start: "12:00", end: "14:00", days: [1,2,3,4,5], best: false },
+      { station: "MBC FM4U", sms: "#8000", title: "두시의 데이트 안영미입니다", start: "14:00", end: "16:00", days: [1,2,3,4,5], best: false },
+      { station: "MBC FM4U", sms: "#8000", title: "완벽한 하루 이상순입니다", start: "16:00", end: "18:00", days: [1,2,3,4,5], best: false },
 
-  let selectedSong = "나 그대를";
-  let viewMode = "nowNext"; // "nowNext" | "allDays"
-  let selectedDay = new Date().getDay();
+      // SBS 러브FM (#1035)
+      { station: "SBS 러브FM", sms: "#1035", title: "이숙영의 러브FM", start: "09:05", end: "11:00", days: [1,2,3,4,5], best: true },
+      { station: "SBS 러브FM", sms: "#1035", title: "박세미의 수다가 체질", start: "11:00", end: "12:00", days: [1,2,3,4,5], best: false },
+      { station: "SBS 러브FM", sms: "#1035", title: "유민상의 배고픈 라디오", start: "12:05", end: "14:00", days: [1,2,3,4,5], best: false },
+      { station: "SBS 러브FM", sms: "#1035", title: "그대의 오후, 정엽입니다", start: "14:20", end: "16:00", days: [1,2,3,4,5], best: false },
+      { station: "SBS 러브FM", sms: "#1035", title: "뜨거우면 지상렬", start: "16:05", end: "18:00", days: [1,2,3,4,5], best: true },
+      { station: "SBS 러브FM", sms: "#1035", title: "6시 저녁바람 김창완입니다", start: "18:05", end: "20:00", days: [1,2,3,4,5], best: false },
 
-  function getKSTDate() {
-    const now = new Date();
-    const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
-    return new Date(utc + (9 * 3600000));
-  }
+      // SBS 파워FM (#1077)
+      { station: "SBS 파워FM", sms: "#1077", title: "아름다운 이 아침 봉태규입니다", start: "09:00", end: "11:00", days: [1,2,3,4,5], best: false },
+      { station: "SBS 파워FM", sms: "#1077", title: "12시엔 주현영", start: "12:00", end: "14:00", days: [1,2,3,4,5], best: false },
+      { station: "SBS 파워FM", sms: "#1077", title: "두시탈출 컬투쇼", start: "14:00", end: "16:00", days: [1,2,3,4,5], best: false },
+      { station: "SBS 파워FM", sms: "#1077", title: "황제성의 황제파워", start: "16:00", end: "18:00", days: [1,2,3,4,5], best: false },
+      { station: "SBS 파워FM", sms: "#1077", title: "박소현의 러브게임", start: "18:00", end: "20:00", days: [1,2,3,4,5], best: false },
 
-  function pad(n) {
-    return n < 10 ? "0" + n : "" + n;
-  }
+      // TBN 교통방송 (#9977)
+      { station: "TBN 교통방송", sms: "#9977", title: "출발! TBN과 함께", start: "07:00", end: "09:00", days: [1,2,3,4,5], best: false },
+      { station: "TBN 교통방송", sms: "#9977", title: "스튜디오 973", start: "09:00", end: "11:00", days: [1,2,3,4,5], best: false },
+      { station: "TBN 교통방송", sms: "#9977", title: "TBN 차차차", start: "12:00", end: "14:00", days: [1,2,3,4,5], best: true },
+      { station: "TBN 교통방송", sms: "#9977", title: "TBN 정보쇼", start: "14:00", end: "16:00", days: [1,2,3,4,5], best: false },
+      { station: "TBN 교통방송", sms: "#9977", title: "김효진, 양상국의 12시에 만나요", start: "12:00", end: "14:00", days: [6,0], best: true },
+      { station: "TBN 교통방송", sms: "#9977", title: "달리는 라디오", start: "18:00", end: "20:00", days: [1,2,3,4,5], best: true },
+      { station: "TBN 교통방송", sms: "#9977", title: "김승현의 가요본색", start: "20:00", end: "22:00", days: [1,2,3,4,5], best: true },
 
-  function timeToMin(str) {
-    const [h, m] = str.split(":").map(Number);
-    return h * 60 + m;
-  }
+      // CBS 음악FM (#1212)
+      { station: "CBS 음악FM", sms: "#1212", title: "12시에 만납시다", start: "12:00", end: "14:00", days: [1,2,3,4,5], best: false },
+      { station: "CBS 음악FM", sms: "#1212", title: "가요속으로", start: "16:00", end: "18:00", days: [1,2,3,4,5], best: false },
+      { station: "CBS 음악FM", sms: "#1212", title: "배미향의 저녁스케치", start: "18:00", end: "20:00", days: [1,2,3,4,5], best: false },
 
-  function getSmsHref(num, song) {
-    const encodedNum = num.replace("#", "%23");
-    const body = encodeURIComponent(`손빈아 - ${song} 신청합니다!`);
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-    return isIOS ? `sms:${encodedNum}&body=${body}` : `sms:${encodedNum}?body=${body}`;
-  }
+      // BBS 불교방송 (#2842)
+      { station: "BBS 불교방송", sms: "#2842", title: "이효주의 싱싱라디오", start: "12:10", end: "14:00", days: [1,2,3,4,5], best: true },
+      { station: "BBS 불교방송", sms: "#2842", title: "송봉주의 음악 두시", start: "14:00", end: "16:00", days: [1,2,3,4,5], best: false },
+      { station: "BBS 불교방송", sms: "#2842", title: "운전석에서", start: "17:00", end: "19:00", days: [1,2,3,4,5], best: true },
 
-  let lastMinute = -1;
+      // WBS 원음방송 (#8970)
+      { station: "WBS 원음방송", sms: "#8970", title: "노래하나 추억둘", start: "12:00", end: "14:00", days: [1,2,3,4,5], best: true },
+      { station: "WBS 원음방송", sms: "#8970", title: "조은형의 가요세상", start: "14:00", end: "16:00", days: [1,2,3,4,5], best: true },
+      { station: "WBS 원음방송", sms: "#8970", title: "행복한 오후", start: "16:00", end: "18:00", days: [1,2,3,4,5], best: false },
 
-  function updateClock() {
-    const kst = getKSTDate();
-    const daysKor = ["일", "월", "화", "수", "목", "금", "토"];
-    const y = kst.getFullYear();
-    const m = pad(kst.getMonth() + 1);
-    const d = pad(kst.getDate());
-    const dayStr = daysKor[kst.getDay()];
-    const hh = pad(kst.getHours());
-    const mm = pad(kst.getMinutes());
-    const ss = pad(kst.getSeconds());
+      // BTN 불교라디오 (#2323)
+      { station: "BTN 라디오", sms: "#2323", title: "울림 스페셜 트로트", start: "14:00", end: "16:00", days: [1,2,3,4,5], best: true }
+    ];
 
-    document.getElementById("liveClock").textContent = `현재 시각 ${y}년 ${m}월 ${d}일 (${dayStr}) ${hh}:${mm}:${ss}`;
+    let selectedSong = SONGS[0];
+    let currentMode = "live";
+    let selectedDay = getKstDate().getDay();
 
-    if (kst.getMinutes() !== lastMinute) {
-      lastMinute = kst.getMinutes();
-      renderPrograms();
+    function getKstDate() {
+      const now = new Date();
+      const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+      return new Date(utc + 9 * 3600000);
     }
-  }
 
-  function renderPrograms() {
-    const kst = getKSTDate();
-    const today = kst.getDay();
-    const curMin = kst.getHours() * 60 + kst.getMinutes();
-    const listEl = document.getElementById("programList");
-    listEl.innerHTML = "";
+    function timeToMinutes(t) {
+      const [h, m] = t.split(":").map(Number);
+      return h * 60 + m;
+    }
 
-    let filtered = [];
+    function buildSmsHref(smsNumber, songTitle) {
+      const encodedNumber = smsNumber.replace("#", "%23");
+      const message = encodeURIComponent(`손빈아 - ${songTitle} 신청합니다!`);
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+      return isIOS ? `sms:${encodedNumber}&body=${message}` : `sms:${encodedNumber}?body=${message}`;
+    }
 
-    if (viewMode === "nowNext") {
-      filtered = PROGRAMS.filter(p => {
-        if (!p.days.includes(today)) return false;
-        const s = timeToMin(p.start);
-        const e = timeToMin(p.end);
-        const isLive = curMin >= s && curMin < e;
-        const isUpcoming = s > curMin && (s - curMin) <= 180;
-        return isLive || isUpcoming;
+    function renderSongs() {
+      const grid = document.getElementById("song-grid");
+      grid.innerHTML = "";
+      SONGS.forEach((song) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "song-btn" + (song === selectedSong ? " active" : "");
+        btn.textContent = song;
+        btn.onclick = () => {
+          selectedSong = song;
+          document.getElementById("sms-preview").textContent = `손빈아 - ${selectedSong} 신청합니다!`;
+          renderSongs();
+          renderPrograms();
+        };
+        grid.appendChild(btn);
       });
-    } else {
-      filtered = PROGRAMS.filter(p => p.days.includes(selectedDay));
     }
 
-    filtered.sort((a, b) => timeToMin(a.start) - timeToMin(b.start));
-
-    if (filtered.length === 0) {
-      listEl.innerHTML = `<div class="empty-msg">현재 시간대(3시간 이내)에 예정된 가요·트로트 방송이 없습니다.<br>상단의 <strong>'요일별 전체 보기'</strong>를 눌러 전체 일정을 확인해 보세요!</div>`;
-      return;
+    function updateClock() {
+      const kst = getKstDate();
+      const days = ["일", "월", "화", "수", "목", "금", "토"];
+      const yyyy = kst.getFullYear();
+      const mm = String(kst.getMonth() + 1).padStart(2, "0");
+      const dd = String(kst.getDate()).padStart(2, "0");
+      const dayName = days[kst.getDay()];
+      const hh = String(kst.getHours()).padStart(2, "0");
+      const min = String(kst.getMinutes()).padStart(2, "0");
+      const ss = String(kst.getSeconds()).padStart(2, "0");
+      document.getElementById("realtime-clock").textContent =
+        `현재 시각 ${yyyy}년 ${mm}월 ${dd}일 (${dayName}) ${hh}:${min}:${ss}`;
     }
 
-    filtered.forEach(p => {
-      const s = timeToMin(p.start);
-      const e = timeToMin(p.end);
-      let status = "wait";
-      if (viewMode === "nowNext" || selectedDay === today) {
-        if (curMin >= s && curMin < e) status = "live";
-        else if (curMin >= e) status = "ended";
-        else status = "wait";
+    function setMode(mode) {
+      currentMode = mode;
+      document.getElementById("tab-live").classList.toggle("active", mode === "live");
+      document.getElementById("tab-all").classList.toggle("active", mode === "all");
+      const dayTabs = document.getElementById("day-tabs");
+      if (mode === "all") {
+        dayTabs.style.display = "grid";
+        selectedDay = getKstDate().getDay();
+        updateDayTabHighlight();
       } else {
-        status = "wait";
+        dayTabs.style.display = "none";
+      }
+      renderPrograms();
+    }
+
+    function selectDay(day) {
+      selectedDay = day;
+      updateDayTabHighlight();
+      renderPrograms();
+    }
+
+    function updateDayTabHighlight() {
+      document.querySelectorAll(".day-tab").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.day) === selectedDay);
+      });
+    }
+
+    function renderPrograms() {
+      const kst = getKstDate();
+      const today = kst.getDay();
+      const nowMin = kst.getHours() * 60 + kst.getMinutes();
+      const listEl = document.getElementById("program-list");
+      listEl.innerHTML = "";
+
+      const targetDay = currentMode === "live" ? today : selectedDay;
+      let filtered = PROGRAMS.filter((p) => p.days.includes(targetDay));
+
+      filtered.sort((a, b) => {
+        const aStart = timeToMinutes(a.start);
+        const bStart = timeToMinutes(b.start);
+        if (aStart !== bStart) return aStart - bStart;
+        return (b.best ? 1 : 0) - (a.best ? 1 : 0);
+      });
+
+      if (currentMode === "live") {
+        filtered = filtered.filter((p) => timeToMinutes(p.end) > nowMin);
+        filtered.sort((a, b) => {
+          const aLive = timeToMinutes(a.start) <= nowMin && nowMin < timeToMinutes(a.end);
+          const bLive = timeToMinutes(b.start) <= nowMin && nowMin < timeToMinutes(b.end);
+          if (aLive !== bLive) return aLive ? -1 : 1;
+          const aStart = timeToMinutes(a.start);
+          const bStart = timeToMinutes(b.start);
+          if (aStart !== bStart) return aStart - bStart;
+          return (b.best ? 1 : 0) - (a.best ? 1 : 0);
+        });
       }
 
-      const card = document.createElement("div");
-      card.className = "program-card" + (status === "live" ? " live" : "");
-
-      let btnHtml = "";
-      if (status === "live") {
-        btnHtml = `<a href="${getSmsHref(p.num, selectedSong)}" class="sms-btn live">문자 신청</a>`;
-      } else if (status === "wait") {
-        btnHtml = `<span class="sms-btn wait">방송대기</span>`;
-      } else {
-        btnHtml = `<span class="sms-btn ended">방송종료</span>`;
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-msg">오늘 예정된 생방송 문자 신청 프로그램이 모두 종료되었습니다.<br>내일 생방송 시간에 다시 참여해 주세요!</div>`;
+        return;
       }
 
-      const gangchuHtml = p.gangchu ? `<span class="gangchu-badge">강추</span>` : "";
+      filtered.forEach((prog) => {
+        const sMin = timeToMinutes(prog.start);
+        const eMin = timeToMinutes(prog.end);
+        let status = "wait";
+        if (targetDay === today) {
+          if (nowMin >= sMin && nowMin < eMin) status = "live";
+          else if (nowMin >= eMin) status = "ended";
+        }
 
-      card.innerHTML = `
-        <div class="prog-info">
-          <div class="prog-meta">
-            <span class="station-badge">${p.station}</span>
-            <span>${p.start} ~ ${p.end}</span>
-            <span>(${p.num})</span>
-            ${gangchuHtml}
+        const card = document.createElement("div");
+        card.className = "program-card" + (status === "live" ? " is-live" : "");
+
+        const bestHtml = prog.best ? `<span class="best-badge">강추</span>` : "";
+        let btnHtml = "";
+        if (status === "live") {
+          const href = buildSmsHref(prog.sms, selectedSong);
+          btnHtml = `<a href="${href}" class="sms-btn live">문자 신청</a>`;
+        } else if (status === "wait") {
+          btnHtml = `<button type="button" class="sms-btn wait" disabled>방송대기</button>`;
+        } else {
+          btnHtml = `<button type="button" class="sms-btn ended" disabled>방송종료</button>`;
+        }
+
+        card.innerHTML = `
+          <div class="prog-info">
+            <div class="prog-meta">
+              <span class="station-tag">${prog.station}</span>
+              <span class="sms-num">${prog.sms}</span>
+              ${bestHtml}
+            </div>
+            <div class="prog-title">${prog.title}</div>
+            <div class="prog-time">${prog.start} ~ ${prog.end}</div>
           </div>
-          <div class="prog-title">${p.title}</div>
-        </div>
-        <div>${btnHtml}</div>
-      `;
-      listEl.appendChild(card);
-    });
-  }
+          ${btnHtml}
+        `;
+        listEl.appendChild(card);
+      });
+    }
 
-  document.querySelectorAll(".song-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".song-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      selectedSong = btn.getAttribute("data-song");
-      document.getElementById("msgPreview").textContent = `손빈아 - ${selectedSong} 신청합니다!`;
-      renderPrograms();
-    });
-  });
-
-  document.getElementById("btnNowNext").addEventListener("click", () => {
-    viewMode = "nowNext";
-    document.getElementById("btnNowNext").classList.add("active");
-    document.getElementById("btnAllDays").classList.remove("active");
-    document.getElementById("dayTabs").classList.remove("show");
+    renderSongs();
+    updateClock();
     renderPrograms();
-  });
 
-  document.getElementById("btnAllDays").addEventListener("click", () => {
-    viewMode = "allDays";
-    selectedDay = getKSTDate().getDay();
-    document.getElementById("btnAllDays").classList.add("active");
-    document.getElementById("btnNowNext").classList.remove("active");
-    document.getElementById("dayTabs").classList.add("show");
-    updateDayTabUI();
-    renderPrograms();
-  });
-
-  function updateDayTabUI() {
-    document.querySelectorAll(".day-btn").forEach(b => {
-      b.classList.toggle("active", Number(b.getAttribute("data-day")) === selectedDay);
-    });
-  }
-
-  document.querySelectorAll(".day-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      selectedDay = Number(btn.getAttribute("data-day"));
-      updateDayTabUI();
-      renderPrograms();
-    });
-  });
-
-  updateClock();
-  setInterval(updateClock, 1000);
-</script>
+    let lastMinute = getKstDate().getMinutes();
+    setInterval(() => {
+      updateClock();
+      const curMinute = getKstDate().getMinutes();
+      if (curMinute !== lastMinute) {
+        lastMinute = curMinute;
+        renderPrograms();
+      }
+    }, 1000);
+  </script>
 </body>
 </html>
