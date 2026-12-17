@@ -34,10 +34,26 @@
   }
   .fee-notice {
     text-align: center;
-    margin-bottom: 18px;
+    margin-bottom: 10px;
     font-size: 13px;
     font-weight: 700;
     color: #e60012;
+  }
+  .top-clock-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+  .live-clock {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #4a1c7c;
+    background-color: #f3eef9;
+    border: 1px solid #d9c8ee;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
   .section-box {
     background-color: #f8f9fa;
@@ -94,11 +110,13 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 12px;
+    gap: 8px;
   }
   .schedule-title {
     font-size: 17px;
     font-weight: 900;
     color: #111;
+    white-space: nowrap;
   }
   .kst-badge {
     font-size: 12px;
@@ -209,11 +227,6 @@
     display: inline-block;
     line-height: 1.2;
   }
-  .text-rec {
-    color: #e60012;
-    font-size: 12px;
-    font-weight: 900;
-  }
   .radio-meta {
     font-size: 13px;
     color: #555;
@@ -294,6 +307,9 @@
 <div class="container">
   <img src="image_a706c377.jpg" alt="손빈아 라디오 신청곡 원클릭" class="profile-img" onerror="this.style.display='none'">
   <p class="fee-notice">※ 유료 문자 발송 (단문 50원, 장문 50원 부과)</p>
+  <div class="top-clock-wrap">
+    <span class="live-clock" id="liveClock">현재 시각 0000년 00월 00일 (월) 00:00:00</span>
+  </div>
 
   <!-- 1단계: 곡목 선택 (총 7곡) -->
   <div class="section-box">
@@ -415,6 +431,7 @@
   let selectedSong = "나 그대를";
   let currentMode = "now";
   let selectedDay = null;
+  let lastRenderedMinute = -1;
 
   const songButtons = document.querySelectorAll('.song-btn');
   const msgPreview = document.getElementById('msgPreview');
@@ -422,14 +439,35 @@
   const statusSummary = document.getElementById('statusSummary');
   const dayTabs = document.getElementById('dayTabs');
   const dayButtons = document.querySelectorAll('.day-btn');
+  const liveClock = document.getElementById('liveClock');
 
   function getKstInfo() {
     const now = new Date();
     const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
     const kst = new Date(utc + (9 * 3600000));
+    const year = kst.getFullYear();
+    const month = String(kst.getMonth() + 1).padStart(2, '0');
+    const date = String(kst.getDate()).padStart(2, '0');
     const day = kst.getDay();
-    const mins = kst.getHours() * 60 + kst.getMinutes();
-    return { day, mins };
+    const hours = kst.getHours();
+    const minutes = kst.getMinutes();
+    const seconds = kst.getSeconds();
+    const mins = hours * 60 + minutes;
+    return { year, month, date, day, hours, minutes, seconds, mins };
+  }
+
+  function updateClock() {
+    const { year, month, date, day, hours, minutes, seconds, mins } = getKstInfo();
+    const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+    const hh = String(hours).padStart(2, '0');
+    const mm = String(minutes).padStart(2, '0');
+    const ss = String(seconds).padStart(2, '0');
+    liveClock.textContent = `현재 시각 ${year}년 ${month}월 ${date}일 (${dayNames[day]}) ${hh}:${mm}:${ss}`;
+
+    if (mins !== lastRenderedMinute) {
+      lastRenderedMinute = mins;
+      renderSchedule();
+    }
   }
 
   function toMins(timeStr) {
@@ -570,8 +608,8 @@
     window.location.href = `sms:${number}${separator}body=${encodeURIComponent(message)}`;
   }
 
-  renderSchedule();
-  setInterval(renderSchedule, 60000);
+  updateClock();
+  setInterval(updateClock, 1000);
 </script>
 
 </body>
