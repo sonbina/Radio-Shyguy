@@ -44,7 +44,7 @@
     border: 1px solid #e9ecef;
     border-radius: 12px;
     padding: 16px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
   .section-label {
     font-size: 15px;
@@ -89,33 +89,70 @@
     color: #444;
     line-height: 1.4;
   }
-  .filter-bar {
+  .schedule-header {
     display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding-bottom: 10px;
-    margin-bottom: 10px;
-    scrollbar-width: none;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
   }
-  .filter-bar::-webkit-scrollbar {
-    display: none;
+  .schedule-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: #111;
   }
-  .filter-btn {
-    background-color: #fff;
-    border: 1px solid #d0d5dd;
-    border-radius: 16px;
-    padding: 6px 12px;
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #555;
+  .kst-badge {
+    font-size: 12px;
+    color: #666;
+    font-weight: 600;
+  }
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .mode-btn {
+    padding: 13px 8px;
+    border-radius: 10px;
+    font-size: 14.5px;
+    font-weight: 800;
     cursor: pointer;
-    white-space: nowrap;
-    flex-shrink: 0;
+    border: 1.5px solid #d0d5dd;
+    background-color: #fff;
+    color: #333;
+    transition: all 0.15s ease;
   }
-  .filter-btn.active {
+  .mode-btn.active {
     background-color: #111;
     border-color: #111;
     color: #fff;
+  }
+  .day-tabs {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+  .day-btn {
+    padding: 8px 0;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid #d0d5dd;
+    background-color: #fff;
+    color: #444;
+    cursor: pointer;
+  }
+  .day-btn.active {
+    background-color: #4a1c7c;
+    border-color: #4a1c7c;
+    color: #fff;
+  }
+  .status-summary {
+    font-size: 13px;
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 12px;
   }
   .radio-list {
     display: flex;
@@ -127,45 +164,128 @@
     justify-content: space-between;
     align-items: center;
     background-color: #fff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 13px 14px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 14px 16px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  }
+  .radio-item.is-live {
+    border-color: #4a1c7c;
+  }
+  .radio-item.is-ended {
+    background-color: #f9fafb;
+    opacity: 0.78;
   }
   .radio-info {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 4px;
     padding-right: 8px;
   }
   .radio-broadcaster {
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 700;
-    color: #4a1c7c;
+    color: #666;
+  }
+  .radio-name-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
   }
   .radio-name {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 800;
     color: #111;
     word-break: keep-all;
   }
-  .radio-time {
+  .badge-rec {
+    background-color: #e60012;
+    color: #fff !important;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+    display: inline-block;
+    line-height: 1.2;
+  }
+  .text-rec {
+    color: #e60012;
     font-size: 12px;
-    color: #777;
+    font-weight: 900;
+  }
+  .radio-meta {
+    font-size: 13px;
+    color: #555;
+    font-weight: 500;
+  }
+  .radio-num {
+    color: #4a1c7c;
+    font-weight: 800;
+    margin-left: 4px;
+  }
+  .radio-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .live-status {
+    font-size: 12px;
+    font-weight: 800;
+    color: #4a1c7c;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #4a1c7c;
+    display: inline-block;
   }
   .send-btn {
-    background-color: #4a1c7c;
+    background-color: #111;
     color: #fff;
     border: none;
     border-radius: 8px;
-    padding: 10px 13px;
+    padding: 9px 14px;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
-    flex-shrink: 0;
+    white-space: nowrap;
+    min-width: 82px;
   }
   .send-btn:active {
     opacity: 0.85;
+  }
+  .status-btn-wait {
+    background-color: #eef0f3;
+    color: #555;
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    min-width: 82px;
+    text-align: center;
+    cursor: default;
+  }
+  .status-btn-ended {
+    background-color: #f1f3f5;
+    color: #999;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    min-width: 82px;
+    text-align: center;
+    cursor: default;
   }
 </style>
 </head>
@@ -192,112 +312,246 @@
     </div>
   </div>
 
-  <!-- 2단계: 라디오 프로그램 선택 (총 58개 채널) -->
+  <!-- 2단계: 라디오 편성표 -->
   <div class="section-box">
-    <span class="section-label">2. 라디오 프로그램 선택 (총 58개 채널)</span>
-    <div class="filter-bar" id="filterBar">
-      <button type="button" class="filter-btn active" data-filter="ALL">전체 (58)</button>
-      <button type="button" class="filter-btn" data-filter="KBS">KBS</button>
-      <button type="button" class="filter-btn" data-filter="MBC">MBC</button>
-      <button type="button" class="filter-btn" data-filter="SBS">SBS</button>
-      <button type="button" class="filter-btn" data-filter="TBN">TBN</button>
-      <button type="button" class="filter-btn" data-filter="BBS">BBS/BTN</button>
-      <button type="button" class="filter-btn" data-filter="CBS">CBS/기타</button>
+    <div class="schedule-header">
+      <span class="schedule-title">📻 라디오 편성표</span>
+      <span class="kst-badge">KST · 한국 시간</span>
     </div>
+
+    <div class="mode-tabs">
+      <button type="button" class="mode-btn active" id="btnNowNext" onclick="setMode('now')">현재 / 다음 방송 보기</button>
+      <button type="button" class="mode-btn" id="btnWeekly" onclick="setMode('weekly')">요일별 전체 보기</button>
+    </div>
+
+    <div class="day-tabs" id="dayTabs" style="display: none;">
+      <button type="button" class="day-btn" data-day="1">월</button>
+      <button type="button" class="day-btn" data-day="2">화</button>
+      <button type="button" class="day-btn" data-day="3">수</button>
+      <button type="button" class="day-btn" data-day="4">목</button>
+      <button type="button" class="day-btn" data-day="5">금</button>
+      <button type="button" class="day-btn" data-day="6">토</button>
+      <button type="button" class="day-btn" data-day="0">일</button>
+    </div>
+
+    <div class="status-summary" id="statusSummary"></div>
     <div class="radio-list" id="radioList"></div>
   </div>
 </div>
 
 <script>
   const channels = [
-    { group: "KBS", station: "KBS 해피FM (#1061)", name: "주현미의 러브레터", time: "매일 16:00 ~ 18:00", num: "#1061" },
-    { group: "KBS", station: "KBS 해피FM (#1061)", name: "임백천의 백뮤직", time: "매일 12:00 ~ 14:00", num: "#1061" },
-    { group: "KBS", station: "KBS 해피FM (#1061)", name: "은가은의 빛나는 트로트", time: "매일 14:00 ~ 16:00", num: "#1061" },
-    { group: "KBS", station: "KBS 해피FM (#1061)", name: "이본의 라라랜드", time: "매일 18:00 ~ 20:00", num: "#1061" },
-    { group: "KBS", station: "KBS 해피FM (#1061)", name: "이상호의 드림팝", time: "매일 20:00 ~ 22:00", num: "#1061" },
-    { group: "KBS", station: "KBS 해피FM (#1061)", name: "유지원의 밤을 잊은 그대에게", time: "매일 22:00 ~ 24:00", num: "#1061" },
-    { group: "KBS", station: "KBS 쿨FM (#8910)", name: "이은지의 가요광장", time: "매일 12:00 ~ 14:00", num: "#8910" },
-    { group: "KBS", station: "KBS 쿨FM (#8910)", name: "윤정수 남창희의 미스터 라디오", time: "매일 16:00 ~ 18:00", num: "#8910" },
-    { group: "KBS", station: "KBS 제1라디오 (#9730)", name: "성공예감 이대호입니다", time: "평일 08:30 ~ 10:00", num: "#9730" },
-    { group: "KBS", station: "KBS 한민족방송 (#0972)", name: "보고 싶은 얼굴 그리운 목소리", time: "매일 16:00 ~ 17:00", num: "#0972" },
+    // 오전 (05:00 ~ 12:00)
+    { station: "KBS 해피FM", name: "이슬기의 상쾌한 아침", start: "05:00", end: "07:00", num: "#1061", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "CBS 음악FM", name: "김용신의 그대와 여는 아침", start: "07:00", end: "09:00", num: "#9390", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "KBS 쿨FM", name: "조정식의 FM대행진", start: "07:00", end: "09:00", num: "#8910", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "SBS 파워FM", name: "김영철의 파워FM", start: "07:00", end: "09:00", num: "#1077", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "MBC 표준FM", name: "김종배의 시선집중", start: "07:05", end: "08:30", num: "#8001", days: [1,2,3,4,5], rec: false },
+    { station: "KBS 제1라디오", name: "성공예감 이대호입니다", start: "08:30", end: "10:00", num: "#9730", days: [1,2,3,4,5], rec: false },
+    { station: "SBS 파워FM", name: "아름다운 이 아침 봉태규입니다", start: "09:00", end: "11:00", num: "#1077", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "KBS 쿨FM", name: "이현우의 음악앨범", start: "09:00", end: "11:00", num: "#8910", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "MBC FM4U", name: "오늘아침 윤상입니다", start: "09:00", end: "11:00", num: "#8000", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "CBS 음악FM", name: "오늘 하루 장주희입니다", start: "09:00", end: "11:00", num: "#9390", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "국악방송", name: "창호에 드린 햇살", start: "09:00", end: "11:00", num: "#9910", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "MBC 표준FM", name: "여성시대 양희은, 김일중입니다", start: "09:05", end: "11:00", num: "#8001", days: [0,1,2,3,4,5,6], rec: true },
+    { station: "SBS 러브FM", name: "이숙영의 러브FM", start: "09:05", end: "11:00", num: "#1035", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "KBS 쿨FM", name: "박명수의 라디오쇼", start: "11:00", end: "12:00", num: "#8910", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "MBC FM4U", name: "브런치카페", start: "11:00", end: "12:00", num: "#8000", days: [0,1,2,3,4,5,6], rec: false },
 
-    { group: "MBC", station: "MBC 표준FM (#8001)", name: "손태진의 트로트 라디오", time: "매일 12:20 ~ 14:00", num: "#8001" },
-    { group: "MBC", station: "MBC 표준FM (#8001)", name: "박준형, 박영진의 2시만세", time: "매일 14:05 ~ 16:00", num: "#8001" },
-    { group: "MBC", station: "MBC 표준FM (#8001)", name: "지금은 라디오 시대", time: "매일 16:05 ~ 18:00", num: "#8001" },
-    { group: "MBC", station: "MBC 표준FM (#8001)", name: "여성시대 양희은, 김일중입니다", time: "매일 09:05 ~ 11:00", num: "#8001" },
-    { group: "MBC", station: "MBC 표준FM (#8001)", name: "박지훈의 세계는 그리고 우리는", time: "평일 18:05 ~ 20:00", num: "#8001" },
-    { group: "MBC", station: "MBC 표준FM (#8001)", name: "원더풀 라디오 김현철입니다", time: "평일 20:05 ~ 22:00", num: "#8001" },
-    { group: "MBC", station: "MBC FM4U (#8000)", name: "정오의 희망곡 김신영입니다", time: "매일 12:00 ~ 14:00", num: "#8000" },
-    { group: "MBC", station: "MBC FM4U (#8000)", name: "두시의 데이트 안영미입니다", time: "매일 14:00 ~ 16:00", num: "#8000" },
-    { group: "MBC", station: "MBC FM4U (#8000)", name: "완벽한 하루 이상순입니다", time: "매일 16:00 ~ 18:00", num: "#8000" },
-    { group: "MBC", station: "MBC FM4U (#8000)", name: "배철수의 음악캠프", time: "매일 18:00 ~ 20:00", num: "#8000" },
+    // 낮 (12:00 ~ 14:00)
+    { station: "KBS 해피FM", name: "임백천의 백뮤직", start: "12:00", end: "14:00", num: "#1061", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "KBS 쿨FM", name: "이은지의 가요광장", start: "12:00", end: "14:00", num: "#8910", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "MBC FM4U", name: "정오의 희망곡 김신영입니다", start: "12:00", end: "14:00", num: "#8000", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "SBS 파워FM", name: "12시엔 주현영", start: "12:00", end: "14:00", num: "#1077", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "CBS 음악FM", name: "이수영의 12시에 만납시다", start: "12:00", end: "14:00", num: "#9390", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "BTN 울림라디오", name: "진성의 트로트 쇼", start: "12:00", end: "14:00", num: "#0208", days: [1,2,3,4,5], rec: true },
+    { station: "WBS 원음방송", name: "조은형의 가요세상", start: "12:00", end: "14:00", num: "#8970", days: [0,1,2,3,4,5,6], rec: true },
+    { station: "SBS 러브FM", name: "박세미의 수다가 체질", start: "12:05", end: "14:00", num: "#1035", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "TBN 교통방송", name: "김효진, 양상국의 12시에 만나요", start: "12:05", end: "14:00", num: "#9977", days: [1,2,3,4,5], rec: true },
+    { station: "TBN 교통방송", name: "박철의 방방곡곡", start: "12:05", end: "14:00", num: "#9977", days: [0,6], rec: false },
+    { station: "경인방송 iFM", name: "박현준의 라디오 가가", start: "12:05", end: "14:00", num: "#9070", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "MBC 표준FM", name: "손태진의 트로트 라디오", start: "12:20", end: "14:00", num: "#8001", days: [0,1,2,3,4,5,6], rec: true },
 
-    { group: "SBS", station: "SBS 러브FM (#1035)", name: "유민상의 배고픈 라디오", time: "매일 14:20 ~ 16:00", num: "#1035" },
-    { group: "SBS", station: "SBS 러브FM (#1035)", name: "이숙영의 러브FM", time: "매일 09:05 ~ 11:00", num: "#1035" },
-    { group: "SBS", station: "SBS 러브FM (#1035)", name: "박세미의 수다가 체질", time: "매일 12:05 ~ 14:00", num: "#1035" },
-    { group: "SBS", station: "SBS 러브FM (#1035)", name: "뜨거우면 지상렬", time: "매일 16:05 ~ 18:00", num: "#1035" },
-    { group: "SBS", station: "SBS 러브FM (#1035)", name: "그대의 밤, 정엽입니다", time: "매일 20:05 ~ 22:00", num: "#1035" },
-    { group: "SBS", station: "SBS 파워FM (#1077)", name: "아름다운 이 아침 봉태규입니다", time: "매일 09:00 ~ 11:00", num: "#1077" },
-    { group: "SBS", station: "SBS 파워FM (#1077)", name: "12시엔 주현영", time: "매일 12:00 ~ 14:00", num: "#1077" },
-    { group: "SBS", station: "SBS 파워FM (#1077)", name: "두시탈출 컬투쇼", time: "매일 14:00 ~ 16:00", num: "#1077" },
-    { group: "SBS", station: "SBS 파워FM (#1077)", name: "황제성의 황제파워", time: "매일 16:00 ~ 18:00", num: "#1077" },
-    { group: "SBS", station: "SBS 파워FM (#1077)", name: "박소현의 러브게임", time: "매일 18:00 ~ 20:00", num: "#1077" },
+    // 오후 (14:00 ~ 16:00)
+    { station: "KBS 쿨FM", name: "하하의 슈퍼라디오", start: "14:00", end: "16:00", num: "#8910", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "MBC FM4U", name: "두시의 데이트 안영미입니다", start: "14:00", end: "16:00", num: "#8000", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "SBS 파워FM", name: "두시탈출 컬투쇼", start: "14:00", end: "16:00", num: "#1077", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "KBS 해피FM", name: "은가은의 빛나는 트로트", start: "14:00", end: "16:00", num: "#1061", days: [0,1,2,3,4,5,6], rec: true },
+    { station: "CBS 음악FM", name: "한동준의 FM POPS", start: "14:00", end: "16:00", num: "#9390", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "BBS 불교방송", name: "행복한 두시", start: "14:00", end: "16:00", num: "#2842", days: [1,2,3,4,5], rec: false },
+    { station: "BBS 불교방송", name: "주병선의 추억의 음악다방", start: "14:00", end: "16:00", num: "#2842", days: [0,6], rec: true },
+    { station: "WBS 원음방송", name: "벤자민의 행복한 2시", start: "14:00", end: "16:00", num: "#8970", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "MBC 표준FM", name: "박준형, 박영진의 2시만세", start: "14:05", end: "16:00", num: "#8001", days: [0,1,2,3,4,5,6], rec: true },
+    { station: "TBN 교통방송", name: "김승현의 가요본색", start: "14:05", end: "16:00", num: "#9977", days: [1,2,3,4,5], rec: true },
+    { station: "TBN 교통방송", name: "원미연의 가요청백전", start: "14:05", end: "16:00", num: "#9977", days: [0,6], rec: false },
+    { station: "CPBC 평화방송", name: "2시엔 2시", start: "14:05", end: "16:00", num: "#1053", days: [1,2,3,4,5], rec: false },
+    { station: "경인방송 iFM", name: "김양의 2시 트로트", start: "14:05", end: "16:00", num: "#9070", days: [1,2,3,4,5], rec: true },
+    { station: "SBS 러브FM", name: "유민상의 배고픈 라디오", start: "14:20", end: "16:00", num: "#1035", days: [0,1,2,3,4,5,6], rec: false },
 
-    { group: "TBN", station: "TBN 교통방송 (#9977)", name: "김승현의 가요본색", time: "평일 14:05 ~ 16:00", num: "#9977" },
-    { group: "TBN", station: "TBN 교통방송 (#9977)", name: "김효진, 양상국의 12시에 만나요", time: "평일 12:05 ~ 14:00", num: "#9977" },
-    { group: "TBN", station: "TBN 교통방송 (#9977)", name: "이명선, 한민관의 달리는 라디오", time: "평일 18:05 ~ 20:00", num: "#9977" },
-    { group: "TBN", station: "TBN 교통방송 (#9977)", name: "원미연의 가요청백전", time: "주말 14:05 ~ 16:00", num: "#9977" },
-    { group: "TBN", station: "TBN 교통방송 (#9977)", name: "박철의 방방곡곡", time: "주말 12:05 ~ 14:00", num: "#9977" },
-    { group: "TBN", station: "TBN 교통방송 (#9977)", name: "이세준의 음악이 있는 밤", time: "매일 20:05 ~ 22:00", num: "#9977" },
-    { group: "TBN", station: "TBN 부산교통방송 (#9495)", name: "TBN 차차차 (부산)", time: "평일 12:05 ~ 14:00", num: "#9495" },
-    { group: "TBN", station: "TBN 광주교통방송 (#9735)", name: "TBN 차차차 (광주)", time: "평일 12:05 ~ 14:00", num: "#9735" },
-    { group: "TBN", station: "TBN 대구교통방송 (#1039)", name: "TBN 차차차 (대구)", time: "평일 12:05 ~ 14:00", num: "#1039" },
-    { group: "TBN", station: "TBN 대전교통방송 (#1029)", name: "TBN 차차차 (대전)", time: "평일 12:05 ~ 14:00", num: "#1029" },
+    // 늦은 오후 (16:00 ~ 18:00)
+    { station: "KBS 해피FM", name: "주현미의 러브레터", start: "16:00", end: "18:00", num: "#1061", days: [0,1,2,3,4,5,6], rec: true },
+    { station: "KBS 쿨FM", name: "윤정수 남창희의 미스터 라디오", start: "16:00", end: "18:00", num: "#8910", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "MBC FM4U", name: "완벽한 하루 이상순입니다", start: "16:00", end: "18:00", num: "#8000", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "SBS 파워FM", name: "황제성의 황제파워", start: "16:00", end: "18:00", num: "#1077", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "CBS 음악FM", name: "박승화의 가요속으로", start: "16:00", end: "18:00", num: "#9390", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "KBS 한민족방송", name: "보고 싶은 얼굴 그리운 목소리", start: "16:00", end: "17:00", num: "#0972", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "MBC 표준FM", name: "지금은 라디오 시대", start: "16:05", end: "18:00", num: "#8001", days: [0,1,2,3,4,5,6], rec: true },
+    { station: "SBS 러브FM", name: "뜨거우면 지상렬", start: "16:05", end: "18:00", num: "#1035", days: [0,1,2,3,4,5,6], rec: true },
+    { station: "BBS 불교방송", name: "무명을 밝히고", start: "17:00", end: "18:00", num: "#2842", days: [1,2,3,4,5], rec: false },
 
-    { group: "BBS", station: "BBS 불교방송 (#2842)", name: "행복한 두시", time: "평일 14:00 ~ 16:00", num: "#2842" },
-    { group: "BBS", station: "BBS 불교방송 (#2842)", name: "무명을 밝히고", time: "평일 17:00 ~ 18:00", num: "#2842" },
-    { group: "BBS", station: "BBS 불교방송 (#2842)", name: "밤의 창가에서", time: "매일 22:00 ~ 24:00", num: "#2842" },
-    { group: "BBS", station: "BBS 불교방송 (#2842)", name: "주병선의 추억의 음악다방", time: "주말 14:00 ~ 16:00", num: "#2842" },
-    { group: "BBS", station: "BTN 울림라디오 (#0208)", name: "진성의 트로트 쇼", time: "평일 12:00 ~ 14:00", num: "#0208" },
-    { group: "BBS", station: "BTN 울림라디오 (#0208)", name: "김중연의 수요일엔 트로트", time: "수요일 19:00 ~ 21:00", num: "#0208" },
-    { group: "BBS", station: "BTN 울림라디오 (#0208)", name: "별빛달빛 라디오", time: "매일 20:00 ~ 22:00", num: "#0208" },
-    { group: "BBS", station: "WBS 원음방송 (#8970)", name: "조은형의 가요세상", time: "매일 12:00 ~ 14:00", num: "#8970" },
-    { group: "BBS", station: "WBS 원음방송 (#8970)", name: "벤자민의 행복한 2시", time: "매일 14:00 ~ 16:00", num: "#8970" },
-
-    { group: "CBS", station: "CBS 음악FM (#1212)", name: "이수영의 12시에 만납시다", time: "매일 12:00 ~ 14:00", num: "#1212" },
-    { group: "CBS", station: "CBS 음악FM (#1212)", name: "한동준의 FM POPS", time: "매일 14:00 ~ 16:00", num: "#1212" },
-    { group: "CBS", station: "CBS 음악FM (#1212)", name: "박승화의 가요속으로", time: "매일 16:00 ~ 18:00", num: "#1212" },
-    { group: "CBS", station: "CBS 음악FM (#1212)", name: "배미향의 저녁스케치", time: "매일 18:00 ~ 20:00", num: "#1212" },
-    { group: "CBS", station: "CPBC 평화방송 (#1053)", name: "2시엔 2시", time: "평일 14:05 ~ 16:00", num: "#1053" },
-    { group: "CBS", station: "CPBC 평화방송 (#1053)", name: "음악이 있는 저녁풍경", time: "매일 19:00 ~ 21:00", num: "#1053" },
-    { group: "CBS", station: "경인방송 iFM (#9070)", name: "박현준의 라디오 가가", time: "매일 12:05 ~ 14:00", num: "#9070" },
-    { group: "CBS", station: "경인방송 iFM (#9070)", name: "김양의 2시 트로트", time: "평일 14:05 ~ 16:00", num: "#9070" },
-    { group: "CBS", station: "국악방송 (#9910)", name: "창호에 드린 햇살", time: "매일 09:00 ~ 11:00", num: "#9910" }
+    // 저녁 & 밤 (18:00 ~ 24:00)
+    { station: "KBS 해피FM", name: "이본의 라라랜드", start: "18:00", end: "20:00", num: "#1061", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "MBC FM4U", name: "배철수의 음악캠프", start: "18:00", end: "20:00", num: "#8000", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "SBS 파워FM", name: "박소현의 러브게임", start: "18:00", end: "20:00", num: "#1077", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "CBS 음악FM", name: "배미향의 저녁스케치", start: "18:00", end: "20:00", num: "#9390", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "TBN 교통방송", name: "이명선, 한민관의 달리는 라디오", start: "18:05", end: "20:00", num: "#9977", days: [1,2,3,4,5], rec: false },
+    { station: "BTN 울림라디오", name: "김중연의 수요일엔 트로트", start: "19:00", end: "21:00", num: "#0208", days: [3], rec: true },
+    { station: "KBS 해피FM", name: "이상호의 드림팝", start: "20:00", end: "22:00", num: "#1061", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "MBC 표준FM", name: "원더풀 라디오 김현철입니다", start: "20:05", end: "22:00", num: "#8001", days: [1,2,3,4,5], rec: false },
+    { station: "SBS 러브FM", name: "그대의 밤, 정엽입니다", start: "20:05", end: "22:00", num: "#1035", days: [0,1,2,3,4,5,6], rec: false },
+    { station: "KBS 해피FM", name: "유지원의 밤을 잊은 그대에게", start: "22:00", end: "24:00", num: "#1061", days: [0,1,2,3,4,5,6], rec: false }
   ];
 
   let selectedSong = "나 그대를";
-  let currentFilter = "ALL";
+  let currentMode = "now";
+  let selectedDay = null;
 
   const songButtons = document.querySelectorAll('.song-btn');
   const msgPreview = document.getElementById('msgPreview');
-  const filterButtons = document.querySelectorAll('.filter-btn');
   const radioList = document.getElementById('radioList');
+  const statusSummary = document.getElementById('statusSummary');
+  const dayTabs = document.getElementById('dayTabs');
+  const dayButtons = document.querySelectorAll('.day-btn');
 
-  function renderChannels() {
-    const filtered = currentFilter === "ALL"
-      ? channels
-      : channels.filter(ch => ch.group === currentFilter);
+  function getKstInfo() {
+    const now = new Date();
+    const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+    const kst = new Date(utc + (9 * 3600000));
+    const day = kst.getDay();
+    const mins = kst.getHours() * 60 + kst.getMinutes();
+    return { day, mins };
+  }
 
-    radioList.innerHTML = filtered.map(ch => `
-      <div class="radio-item">
+  function toMins(timeStr) {
+    const [h, m] = timeStr.split(':').map(Number);
+    return h * 60 + m;
+  }
+
+  function setMode(mode) {
+    currentMode = mode;
+    document.getElementById('btnNowNext').classList.toggle('active', mode === 'now');
+    document.getElementById('btnWeekly').classList.toggle('active', mode === 'weekly');
+
+    if (mode === 'weekly') {
+      dayTabs.style.display = 'grid';
+      if (selectedDay === null) {
+        selectedDay = getKstInfo().day;
+      }
+      dayButtons.forEach(b => {
+        b.classList.toggle('active', Number(b.getAttribute('data-day')) === selectedDay);
+      });
+    } else {
+      dayTabs.style.display = 'none';
+    }
+    renderSchedule();
+  }
+
+  dayButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectedDay = Number(btn.getAttribute('data-day'));
+      dayButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderSchedule();
+    });
+  });
+
+  function renderSchedule() {
+    const { day: today, mins: nowMins } = getKstInfo();
+
+    if (currentMode === 'now') {
+      const todayList = channels.filter(ch => ch.days.includes(today));
+      const liveList = [];
+      const waitList = [];
+
+      todayList.forEach(ch => {
+        const s = toMins(ch.start);
+        const e = toMins(ch.end);
+        if (nowMins >= s && nowMins < e) {
+          liveList.push({ ...ch, state: 'live' });
+        } else if (s > nowMins && s <= nowMins + 180) {
+          waitList.push({ ...ch, state: 'wait' });
+        }
+      });
+
+      liveList.sort((a, b) => (b.rec - a.rec) || (toMins(a.start) - toMins(b.start)));
+      waitList.sort((a, b) => (toMins(a.start) - toMins(b.start)) || (b.rec - a.rec));
+
+      const combined = [...liveList, ...waitList];
+      statusSummary.textContent = `현재 방송 중 ${liveList.length}개 · 신청 가능 방송부터 순서대로 표시됩니다.`;
+
+      if (combined.length === 0) {
+        radioList.innerHTML = `<div style="text-align:center; padding:24px; color:#666; font-size:14px;">현재 시간대에 예정된 방송이 없습니다. '요일별 전체 보기'를 눌러 확인해 주세요.</div>`;
+        return;
+      }
+
+      radioList.innerHTML = combined.map(ch => createCardHtml(ch, ch.state)).join('');
+    } else {
+      const dayNames = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+      const filtered = channels
+        .filter(ch => ch.days.includes(selectedDay))
+        .sort((a, b) => toMins(a.start) - toMins(b.start));
+
+      statusSummary.textContent = `${dayNames[selectedDay]} 전체 방송 ${filtered.length}개 (시간순 정렬)`;
+
+      radioList.innerHTML = filtered.map(ch => {
+        let state = 'wait';
+        if (selectedDay === today) {
+          const s = toMins(ch.start);
+          const e = toMins(ch.end);
+          if (nowMins >= s && nowMins < e) {
+            state = 'live';
+          } else if (nowMins >= e) {
+            state = 'ended';
+          } else {
+            state = 'wait';
+          }
+        }
+        return createCardHtml(ch, state);
+      }).join('');
+    }
+  }
+
+  function createCardHtml(ch, state) {
+    let statusHtml = '';
+    let actionBtnHtml = '';
+
+    if (state === 'live') {
+      statusHtml = `<div class="live-status"><span class="live-dot"></span>방송 중</div>`;
+      actionBtnHtml = `<button type="button" class="send-btn" onclick="sendSms('${ch.num}')">문자 신청</button>`;
+    } else if (state === 'wait') {
+      actionBtnHtml = `<div class="status-btn-wait">방송대기</div>`;
+    } else {
+      actionBtnHtml = `<div class="status-btn-ended">방송종료</div>`;
+    }
+
+    const recBadge = ch.rec ? `<span class="badge-rec">강추</span>` : '';
+
+    return `
+      <div class="radio-item ${state === 'live' ? 'is-live' : ''} ${state === 'ended' ? 'is-ended' : ''}">
         <div class="radio-info">
           <span class="radio-broadcaster">${ch.station}</span>
-          <span class="radio-name">${ch.name}</span>
-          <span class="radio-time">${ch.time}</span>
+          <div class="radio-name-row">
+            <span class="radio-name">${ch.name}</span>
+            ${recBadge}
+          </div>
+          <div class="radio-meta">${ch.start} ~ ${ch.end} <span class="radio-num">${ch.num}</span></div>
         </div>
-        <button type="button" class="send-btn" onclick="sendSms('${ch.num}')">문자 보내기</button>
+        <div class="radio-action">
+          ${statusHtml}
+          ${actionBtnHtml}
+        </div>
       </div>
-    `).join('');
+    `;
   }
 
   songButtons.forEach(btn => {
@@ -309,15 +563,6 @@
     });
   });
 
-  filterButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterButtons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentFilter = btn.getAttribute('data-filter');
-      renderChannels();
-    });
-  });
-
   function sendSms(number) {
     const message = `손빈아 - ${selectedSong} 신청합니다!`;
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
@@ -325,7 +570,8 @@
     window.location.href = `sms:${number}${separator}body=${encodeURIComponent(message)}`;
   }
 
-  renderChannels();
+  renderSchedule();
+  setInterval(renderSchedule, 60000);
 </script>
 
 </body>
