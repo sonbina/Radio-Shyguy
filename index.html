@@ -300,6 +300,48 @@
     text-align: center;
     cursor: default;
   }
+  .cafe-banner-link {
+    display: block;
+    text-decoration: none;
+    background: linear-gradient(135deg, #4a1c7c 0%, #6d28d9 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 18px 16px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(74, 28, 124, 0.28);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+    margin-top: 6px;
+  }
+  .cafe-banner-link:active {
+    transform: scale(0.98);
+    opacity: 0.92;
+  }
+  .cafe-banner-sub {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #e9d5ff;
+    margin-bottom: 4px;
+  }
+  .cafe-banner-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 16.5px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -0.3px;
+  }
+  .cafe-banner-badge {
+    background-color: #fff;
+    color: #4a1c7c;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 20px;
+    margin-left: 2px;
+  }
 </style>
 </head>
 <body>
@@ -353,6 +395,15 @@
     <div class="status-summary" id="statusSummary"></div>
     <div class="radio-list" id="radioList"></div>
   </div>
+
+  <!-- 하단 팬카페 바로가기 보라색 배너 -->
+  <a href="https://cafe.naver.com/sonbinah?tc=shared_link" target="_blank" rel="noopener noreferrer" class="cafe-banner-link">
+    <span class="cafe-banner-sub">💜 손빈아 공식 응원 공간 💜</span>
+    <span class="cafe-banner-main">
+      손빈아 네이버 공식팬카페 바로가기
+      <span class="cafe-banner-badge">클릭</span>
+    </span>
+  </a>
 </div>
 
 <script>
