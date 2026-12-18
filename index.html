@@ -54,20 +54,28 @@
     .header h1 {
       font-size: 1.25rem;
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .notice-fee-top {
+      display: inline-block;
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 10px;
     }
     .clock {
-      display: inline-block;
+      display: block;
+      width: fit-content;
+      margin: 0 auto;
       background: rgba(0, 0, 0, 0.25);
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.85rem;
       font-weight: 600;
-    }
-    .notice-fee {
-      font-size: 0.75rem;
-      color: #e9d5ff;
-      margin-top: 8px;
     }
 
     .song-box {
@@ -79,25 +87,23 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.03);
     }
     .song-box-title {
-      font-size: 0.9rem;
-      font-weight: 700;
+      font-size: 0.92rem;
+      font-weight: 800;
       margin-bottom: 10px;
       color: var(--primary-dark);
     }
     .song-buttons {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
-      flex-wrap: wrap;
       margin-bottom: 12px;
     }
     .song-btn {
-      flex: 1;
-      min-width: 120px;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border: 1.5px solid var(--border);
       border-radius: 10px;
       background: #fff;
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--text);
       cursor: pointer;
@@ -119,6 +125,24 @@
       color: var(--primary-dark);
     }
 
+    .schedule-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+    .schedule-header h2 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .schedule-header span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
     .view-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -131,7 +155,7 @@
       border-radius: 12px;
       background: #e2e8f0;
       color: #475569;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -337,26 +361,30 @@
 <body>
   <div class="container">
     <div class="header">
-      <img src="logo.png" alt="손빈아 로고" class="logo" onerror="this.style.display='none'" />
+      <img src="logo.png" alt="손빈아 (빛별 가족 전용) 라디오 신청곡 원클릭" class="logo" onerror="this.style.display='none'" />
       <h1>손빈아 (빛별 가족 전용)<br/>라디오 신청곡 원클릭</h1>
+      <div class="notice-fee-top">※ 단문 50원, 장문 100원 정보이용료가 발생합니다.</div>
       <div class="clock" id="clockText">현재 시각 로딩 중...</div>
-      <div class="notice-fee">※ 단문 50원, 장문 100원 정보이용료가 발생합니다.</div>
     </div>
 
     <div class="song-box">
-      <div class="song-box-title">🎵 현재 신청곡 선택</div>
+      <div class="song-box-title">🎵 현재 신청곡</div>
       <div class="song-buttons" id="songButtons">
         <button type="button" class="song-btn active" data-text="손빈아 - 나 그대를 신청합니다!">나 그대를</button>
-        <button type="button" class="song-btn" data-text="손빈아 - 가버린 사랑 신청합니다!">가버린 사랑</button>
-        <button type="button" class="song-btn" data-text="손빈아 - 땡큐 신청합니다!">땡큐</button>
+        <button type="button" class="song-btn" data-text="손빈아 - 애인 합시다 신청합니다!">애인 합시다</button>
       </div>
       <div class="selected-preview">
         선택된 신청 문구: <strong id="selectedText">손빈아 - 나 그대를 신청합니다!</strong>
       </div>
     </div>
 
+    <div class="schedule-header">
+      <h2>📻 라디오 편성표</h2>
+      <span>KST · 한국 시간</span>
+    </div>
+
     <div class="view-tabs">
-      <button type="button" class="view-tab active" id="tabCurrent">현재 / 다음 방송 (3시간)</button>
+      <button type="button" class="view-tab active" id="tabCurrent">현재 / 다음 방송 보기</button>
       <button type="button" class="view-tab" id="tabAll">요일별 전체 보기</button>
     </div>
 
@@ -371,8 +399,7 @@
     </div>
 
     <div class="info-box">
-      <p>※ 이 편성표는 팬덤 안내용 일정으로, 실제 방송사 사정에 따라 일부 변경될 수 있습니다.</p>
-      <p>※ 1일 1회 이상 중복 문자 발송 시 집계에서 제외될 수 있으므로 방송당 1회 참여를 권장합니다.</p>
+      <p>※ 이 편성표는 팬덤 안내용 일정으로, 실제 방송 편성과 다를 수 있습니다.</p>
       <p>※ 방송 중이 아닌 시간에는 버튼이 '신청 대기' 또는 '방송 종료'로 표시됩니다.</p>
     </div>
 
@@ -617,9 +644,7 @@
     document.getElementById("btnCopySms").addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(currentSongText);
-        alert(`신청 문구가 복사되었습니다!
-받는 번호: ${currentTargetNumber}
-내용: ${currentSongText}`);
+        alert(`신청 문구가 복사되었습니다!\n받는 번호: ${currentTargetNumber}\n내용: ${currentSongText}`);
       } catch (err) {
         alert("복사에 실패했습니다. 화면의 문구를 길게 눌러 복사해 주세요.");
       }
@@ -631,8 +656,10 @@
 
     updateClock();
     renderSchedule();
-    setInterval(updateClock, 1000);
-    setInterval(renderSchedule, 30000);
+    setInterval(() => {
+      updateClock();
+      renderSchedule();
+    }, 30000);
   </script>
 </body>
 </html>
