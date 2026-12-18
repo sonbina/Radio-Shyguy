@@ -35,38 +35,36 @@
 
     .header {
       text-align: center;
-      background: linear-gradient(135deg, #6d28d9, #9333ea);
-      color: #fff;
-      padding: 24px 16px;
-      border-radius: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 12px rgba(109, 40, 217, 0.2);
+      padding: 16px 8px 12px;
+      margin-bottom: 12px;
     }
     .header img.logo {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid rgba(255,255,255,0.8);
-      margin-bottom: 10px;
-      background: #fff;
+      width: 140px;
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+      margin: 0 auto 10px;
+      display: block;
     }
     .header h1 {
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: 800;
-      margin-bottom: 6px;
+      color: var(--text);
+      margin-bottom: 8px;
     }
     .clock {
       display: inline-block;
-      background: rgba(0, 0, 0, 0.25);
-      padding: 4px 12px;
+      background: #e2e8f0;
+      color: #1e293b;
+      padding: 4px 14px;
       border-radius: 999px;
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
     }
     .notice-fee {
-      font-size: 0.75rem;
-      color: #e9d5ff;
+      font-size: 0.8rem;
+      color: #dc2626;
+      font-weight: 700;
       margin-top: 8px;
     }
 
@@ -79,29 +77,31 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.03);
     }
     .song-box-title {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
       margin-bottom: 10px;
       color: var(--primary-dark);
     }
     .song-buttons {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      flex-wrap: wrap;
       margin-bottom: 12px;
     }
     .song-btn {
-      flex: 1;
-      min-width: 120px;
-      padding: 10px 12px;
+      padding: 10px 8px;
       border: 1.5px solid var(--border);
       border-radius: 10px;
       background: #fff;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: var(--text);
       cursor: pointer;
       transition: all 0.15s;
+      text-align: center;
+    }
+    .song-btn.full-span {
+      grid-column: span 2;
     }
     .song-btn.active {
       border-color: var(--primary);
@@ -164,17 +164,6 @@
       color: #fff;
       border-color: var(--primary-dark);
     }
-
-    .info-box {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 0.78rem;
-      color: #92400e;
-      margin-bottom: 16px;
-    }
-    .info-box p + p { margin-top: 4px; }
 
     .program-list {
       display: flex;
@@ -264,8 +253,21 @@
       font-size: 0.9rem;
     }
 
-    .banner-wrap {
+    .info-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.78rem;
+      color: #92400e;
       margin-top: 20px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+    .info-box p + p { margin-top: 4px; }
+
+    .banner-wrap {
+      margin-top: 12px;
       text-align: center;
     }
     .banner-wrap img {
@@ -345,11 +347,15 @@
     </div>
 
     <div class="song-box">
-      <div class="song-box-title">🎵 현재 신청곡 선택</div>
+      <div class="song-box-title">🎵 현재 신청곡 선택 (1ST MINI ALBUM 7곡)</div>
       <div class="song-buttons" id="songButtons">
-        <button type="button" class="song-btn active" data-text="손빈아 - 나 그대를 신청합니다!">나 그대를</button>
-        <button type="button" class="song-btn" data-text="손빈아 - 가버린 사랑 신청합니다!">가버린 사랑</button>
-        <button type="button" class="song-btn" data-text="손빈아 - 땡큐 신청합니다!">땡큐</button>
+        <button type="button" class="song-btn active" data-text="손빈아 - 나 그대를 신청합니다!">1. 나 그대를</button>
+        <button type="button" class="song-btn" data-text="손빈아 - 애인 합시다 신청합니다!">2. 애인 합시다</button>
+        <button type="button" class="song-btn" data-text="손빈아 - 사나이 블루스 신청합니다!">3. 사나이 블루스</button>
+        <button type="button" class="song-btn" data-text="손빈아 - 뱃고동 소리 신청합니다!">4. 뱃고동 소리</button>
+        <button type="button" class="song-btn" data-text="손빈아 - 참 고맙소 신청합니다!">5. 참 고맙소</button>
+        <button type="button" class="song-btn" data-text="손빈아 - 직진 신청합니다!">6. 직진</button>
+        <button type="button" class="song-btn full-span" data-text="손빈아 - 그때는 몰랐습니다 신청합니다!">7. 그때는 몰랐습니다</button>
       </div>
       <div class="selected-preview">
         선택된 신청 문구: <strong id="selectedText">손빈아 - 나 그대를 신청합니다!</strong>
@@ -371,13 +377,13 @@
       <button type="button" class="day-btn" data-day="6">토</button>
     </div>
 
+    <div class="program-list" id="programList"></div>
+
     <div class="info-box">
-      <p>※ 이 편성표는 팬덤 안내용 일정으로, 실제 방송사 사정에 따라 일부 변경될 수 있습니다.</p>
+      <p>※ 팝송·클래식·영화음악·뉴스 전문 방송을 제외한 <strong>가요/트로트 신청 가능 프로그램</strong>만 엄선했습니다.</p>
       <p>※ 1일 1회 이상 중복 문자 발송 시 집계에서 제외될 수 있으므로 방송당 1회 참여를 권장합니다.</p>
       <p>※ 방송 중이 아닌 시간에는 버튼이 '신청 대기' 또는 '방송 종료'로 표시됩니다.</p>
     </div>
-
-    <div class="program-list" id="programList"></div>
 
     <div class="banner-wrap">
       <img src="banner.jpg" alt="손빈아 1ST MINI ALBUM 나 그대를" onerror="this.style.display='none'" />
@@ -412,14 +418,13 @@
 
       // 오전 09:00 ~ 11:00
       { days: [0,1,2,3,4,5,6], start: "09:00", end: "11:00", station: "MBC 표준FM", title: "여성시대 양희은, 김일중입니다", number: "#8001" },
-      { days: [0,1,2,3,4,5,6], start: "09:00", end: "11:00", station: "KBS 쿨FM", title: "이현우의 음악앨범", number: "#8910" },
       { days: [0,1,2,3,4,5,6], start: "09:00", end: "11:00", station: "MBC FM4U", title: "오늘아침 윤상입니다", number: "#8000" },
       { days: [0,1,2,3,4,5,6], start: "09:00", end: "11:00", station: "SBS 파워FM", title: "아름다운 이 아침 봉태규입니다", number: "#1077" },
+      { days: [0,1,2,3,4,5,6], start: "09:00", end: "11:00", station: "KBS 해피FM", title: "주현미의 러브레터", number: "#1061" },
 
       // 오전 11:00 ~ 12:00
       { days: [0,1,2,3,4,5,6], start: "11:00", end: "12:00", station: "KBS 쿨FM", title: "박명수의 라디오쇼", number: "#8910" },
-      { days: [0,1,2,3,4,5,6], start: "11:00", end: "12:00", station: "KBS 해피FM", title: "박준형의 4시엔 (오전 재방/편성)", number: "#1061" },
-      { days: [0,1,2,3,4,5,6], start: "11:00", end: "12:00", station: "SBS 파워FM", title: "박하선의 씨네타운", number: "#1077" },
+      { days: [0,1,2,3,4,5,6], start: "11:00", end: "12:00", station: "SBS 러브FM", title: "박세미의 수다가 체질", number: "#1035" },
 
       // 낮 12:00 ~ 14:00
       { days: [0,1,2,3,4,5,6], start: "12:00", end: "14:00", station: "MBC 표준FM", title: "손태진의 트로트 라디오", number: "#8001" },
@@ -427,13 +432,14 @@
       { days: [0,1,2,3,4,5,6], start: "12:00", end: "14:00", station: "MBC FM4U", title: "정오의 희망곡 김신영입니다", number: "#8000" },
       { days: [0,1,2,3,4,5,6], start: "12:00", end: "14:00", station: "SBS 파워FM", title: "12시엔 주현영", number: "#1077" },
       { days: [0,1,2,3,4,5,6], start: "12:00", end: "14:00", station: "KBS 해피FM", title: "임백천의 백뮤직", number: "#1061" },
+      { days: [0,1,2,3,4,5,6], start: "12:00", end: "14:00", station: "SBS 러브FM", title: "유민상의 배고픈 라디오", number: "#1035" },
 
       // 오후 14:00 ~ 16:00
-      { days: [0,1,2,3,4,5,6], start: "14:00", end: "16:00", station: "SBS 러브FM", title: "유민상의 배고픈 라디오", number: "#1035" },
+      { days: [0,1,2,3,4,5,6], start: "14:00", end: "16:00", station: "KBS 해피FM", title: "은가은의 빛나는 트로트", number: "#1061" },
+      { days: [0,1,2,3,4,5,6], start: "14:00", end: "16:00", station: "MBC 표준FM", title: "박준형, 박영진의 2시만세", number: "#8001" },
       { days: [0,1,2,3,4,5,6], start: "14:00", end: "16:00", station: "SBS 파워FM", title: "두시탈출 컬투쇼", number: "#1077" },
       { days: [0,1,2,3,4,5,6], start: "14:00", end: "16:00", station: "MBC FM4U", title: "두시의 데이트 안영미입니다", number: "#8000" },
-      { days: [0,1,2,3,4,5,6], start: "14:00", end: "16:00", station: "MBC 표준FM", title: "박준형, 박영진의 2시만세", number: "#8001" },
-      { days: [0,1,2,3,4,5,6], start: "14:00", end: "16:00", station: "KBS 해피FM", title: "은가은의 빛나는 트로트", number: "#1061" },
+      { days: [0,1,2,3,4,5,6], start: "14:00", end: "16:00", station: "KBS 쿨FM", title: "하하의 슈퍼라디오", number: "#8910" },
 
       // 오후 16:00 ~ 18:00
       { days: [0,1,2,3,4,5,6], start: "16:00", end: "18:00", station: "MBC 표준FM", title: "지금은 라디오 시대", number: "#8001" },
@@ -444,14 +450,13 @@
 
       // 저녁 18:00 ~ 20:00
       { days: [0,1,2,3,4,5,6], start: "18:00", end: "20:00", station: "KBS 해피FM", title: "스윗 드라이브 인호진입니다", number: "#1061" },
-      { days: [0,1,2,3,4,5,6], start: "18:00", end: "20:00", station: "MBC FM4U", title: "배철수의 음악캠프", number: "#8000" },
       { days: [0,1,2,3,4,5,6], start: "18:00", end: "20:00", station: "SBS 파워FM", title: "박소현의 러브게임", number: "#1077" },
       { days: [0,1,2,3,4,5,6], start: "18:00", end: "20:00", station: "KBS 쿨FM", title: "사랑하기 좋은 날 이금희입니다", number: "#8910" },
 
       // 밤 20:00 ~ 22:00
       { days: [0,1,2,3,4,5,6], start: "20:00", end: "22:00", station: "SBS 파워FM", title: "권은비의 영스트리트", number: "#1077" },
       { days: [0,1,2,3,4,5,6], start: "20:00", end: "22:00", station: "KBS 쿨FM", title: "오마이걸 효정의 볼륨을 높여요", number: "#8910" },
-      { days: [0,1,2,3,4,5,6], start: "20:00", end: "22:00", station: "KBS 해피FM", title: "이상호의 드림팝", number: "#1061" },
+      { days: [0,1,2,3,4,5,6], start: "20:00", end: "22:00", station: "MBC 표준FM", title: "박정호의 손에 잡히는 경제 플러스 (가요 코너)", number: "#8001" },
 
       // 밤 22:00 ~ 24:00
       { days: [0,1,2,3,4,5,6], start: "22:00", end: "24:00", station: "MBC 표준FM", title: "김이나의 별이 빛나는 밤에", number: "#8001" },
